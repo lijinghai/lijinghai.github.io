@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rabbit-RobotNav: history-aware error diagnosis and recovery-anchor selection for long-horizon vision-language navigation. A master's thesis project with traceable preliminary evidence.">
+  <meta name="description" content="Rabbit-RobotNav: history-aware error diagnosis and recovery-anchor selection for long-horizon vision-language navigation. A master's thesis project with a current framework, controlled demonstrations, and experimental evidence.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Rabbit-RobotNav | Long-Horizon Vision-Language Navigation">
-  <meta property="og:description" content="History-aware navigation research: controlled MP3D diagnosis, real-robot observation history, and evidence-bounded recovery-anchor investigation.">
-  <meta property="og:image" content="https://lijinghai.github.io/RabbitRobotNav/assets/rabbitnav-platform-2026-10-23.jpg">
-  <meta property="og:image:alt" content="RabbitNav rendered wheeled platform from the controlled 3D method demonstration">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
+  <meta property="og:description" content="History-aware navigation research on trusted semantic memory, deviation diagnosis, recovery anchors, and controlled Gazebo retests.">
+  <meta property="og:image" content="https://lijinghai.github.io/RabbitRobotNav/assets/2026-12-01/framework.jpg">
+  <meta property="og:image:alt" content="Rabbit-RobotNav thesis framework for trusted semantic history, deviation diagnosis, and recovery-anchor verification">
+  <meta property="og:image:width" content="2504">
+  <meta property="og:image:height" content="1337">
   <title>Rabbit-RobotNav | Long-Horizon Vision-Language Navigation</title>
   <link rel="icon" href="../images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
@@ -34,94 +34,96 @@
   <main id="main">
     <section class="teaser-section" aria-label="Research motivation">
       <figure class="teaser-figure showcase-figure" id="showcase">
-        <video class="paper-video" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/rabbitnav-platform-2026-10-23.jpg" aria-label="RabbitNav controlled 3D method demonstration with Chinese narration and embedded Chinese subtitles"><source src="assets/rabbitnav-method-demo-2026-10-23.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="assets/rabbitnav-method-demo-2026-10-23.mp4">Open the method demonstration</a>.</video>
-        <figcaption><strong>Controlled 3D method demonstration · 1 min 16 s.</strong> A rendered platform introduces the research idea: use historical evidence to diagnose deviations and investigate recovery anchors in long-horizon VLN. Chinese narration and embedded Chinese subtitles. This is a method illustration, not a real-robot trial or a benchmark result. <a href="assets/rabbitnav-platform-2026-10-23.jpg" target="_blank" rel="noopener">View platform frame (00:11)</a> · <a href="assets/rabbitnav-method-demo-2026-10-23.mp4">Open full video</a>.</figcaption>
+        <video class="paper-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/2026-12-01/proposal-demo.jpg" aria-label="Rabbit-RobotNav thesis proposal demonstration"><source src="assets/2026-12-01/proposal-demo.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="assets/2026-12-01/proposal-demo.mp4">Open the proposal video</a>.</video>
+        <figcaption><strong>Thesis proposal demonstration · 1 min.</strong> A rendered indoor route illustrates how observation history can help identify a deviation, choose a return anchor, and check whether the task can resume. <a href="assets/2026-12-01/proposal-demo.mp4">Open full video</a>.</figcaption>
       </figure>
       <figure class="teaser-figure">
-        <a href="assets/research-framework-2026-10-09.png" target="_blank" rel="noopener" aria-label="Open the full-resolution proposed research framework"><img src="assets/research-framework-2026-10-09.png" width="1280" height="720" alt="Author-supplied proposed framework: RGB, depth, language and pose feed semantic-spatial memory; instruction, history and transition consistency support diagnosis, anchor selection and a planned recovery loop. Depicted components are not all validated."></a>
-        <figcaption><strong>Research framework.</strong> History as diagnostic evidence and a recovery anchor. The author-supplied diagram shows the intended system; trusted memory, integrated module performance, and autonomous recovery remain under validation. <a href="assets/research-framework-2026-10-09.png" target="_blank" rel="noopener">View full-size diagram</a>.</figcaption>
+        <a href="assets/2026-12-01/framework.jpg" target="_blank" rel="noopener" aria-label="Open the full-size thesis research framework"><img src="assets/2026-12-01/framework.jpg" width="2504" height="1337" alt="Proposed thesis framework for long-horizon robot navigation: screen observations for trusted history, diagnose deviations with temporal evidence, then select and independently verify a recovery anchor."></a>
+        <figcaption><strong>Research framework.</strong> Three research questions organize the thesis: which observations should enter trusted history, how can past evidence help diagnose a deviation, and how can the robot confirm recovery after returning? The diagram includes the planned evaluation. <a href="assets/2026-12-01/framework.jpg" target="_blank" rel="noopener">View full-size diagram</a>.</figcaption>
       </figure>
     </section>
     <section id="abstract" class="section section-alt"><div class="container prose">
       <h2>Abstract</h2>
-      <p>Long-horizon vision-language navigation requires knowing not only where a robot is, but whether its progress remains consistent with the instruction. <span class="method-name">Rabbit-RobotNav</span> investigates historical semantic-spatial evidence for deviation diagnosis and recovery-anchor selection without accessing evaluation labels. The framework separates recorded observations from trusted memory and checks instruction, history, and transition consistency. Controlled MP3D cases provide preliminary diagnostic evidence; real-robot experiments expose unstable object identity and insufficient heading fusion during room mapping. Reliable mobile mapping, navigation gains, and autonomous recovery remain <strong>unverified</strong>.</p>
+      <p><span class="method-name">Rabbit-RobotNav</span> studies long-horizon vision-language navigation for a single ground robot in mostly static indoor environments. Tasks contain at least three ordered subgoals and require evidence from earlier observations. The research targets undershot motions, wrong turns, confusion between similar landmarks, and errors in instruction progress. The prototype screens history, checks multiple sources of evidence, and retrieves an earlier trusted state. Controlled tests have demonstrated a spatial return. Reliable semantic verification, task resumption, and end-to-end navigation gains remain <strong>unverified</strong>.</p>
     </div></section>
     <section id="method" class="section"><div class="container prose">
       <h2>Method Overview</h2>
       <ol class="contrib-list">
-        <li><strong>Record before trusting.</strong> Preserve time-stamped observations, poses, and source records. Repeated detections do not establish physical identity or a reliable landmark.</li>
-        <li><strong>Diagnose with sufficient evidence.</strong> Compare instruction, history, and spatial transitions. The read-only adapter explicitly reports insufficient evidence instead of treating a missing signal as normal navigation.</li>
-        <li><strong>Recover from a supported state.</strong> Investigate an earlier trustworthy state as an anchor. Real-robot anchor validation and recovery execution are still open.</li>
+        <li><strong>Admit observations to trusted history.</strong> Retain raw observations and their provenance. The proposed memory uses support across observations and task stages, downgrades conflicting evidence, and pauses promotion during a deviation.</li>
+        <li><strong>Diagnose deviations across evidence sources.</strong> Compare expected and observed motion (T), check instruction progress (I), and test landmark identity and spatial consistency across earlier observations (H*). Report insufficient evidence when these checks cannot support a decision.</li>
+        <li><strong>Select and verify a recovery anchor.</strong> Check whether an earlier state is traceable, reachable, and compatible with task progress. After returning, use a fresh observation to verify the location, landmark, and subgoal before resuming.</li>
       </ol>
+      <figure class="paper-figure wide-figure">
+        <a href="assets/2026-12-01/framework-detail.jpg" target="_blank" rel="noopener"><img src="assets/2026-12-01/framework-detail.jpg" width="2387" height="1031" loading="lazy" alt="Three proposed contributions and their comparisons: trusted admission, temporal history diagnosis, and constrained anchor selection with independent verification."></a>
+        <figcaption><strong>Proposed contributions and comparisons.</strong> The evaluation is planned around 90 tasks across three held-out simulation scenes, with separate development and validation scenes.</figcaption>
+      </figure>
     </div></section>
     <section id="real-robot" class="section section-alt"><div class="container">
       <h2>From Observations to Reliable History</h2>
-      <p class="intro">Archived real-robot sessions now replay into <strong>1,149 raw states</strong> and <strong>3,477 semantic observations</strong>. These are repeated observations, not unique objects. None has yet been admitted as a trusted state or landmark.</p>
+      <p class="intro">Raw memory (<strong>M<sub>R</sub></strong>) retains observation sources, poses, actions, and subgoal state. Frame-quality filtering (<strong>M<sub>Q</sub></strong>) serves as a comparison. The proposed task-constrained memory (<strong>M<sub>T</sub>*</strong>) admits records using support across time, conflict checks, and task-stage compatibility.</p>
       <figure class="paper-figure wide-figure">
-        <a href="assets/real-history-2026-10-08.png" target="_blank" rel="noopener" aria-label="Open the full-resolution real-history replay figure"><img src="assets/real-history-2026-10-08.png" width="2400" height="800" loading="lazy" alt="Three separate archived robot sessions: camera-pose traces and unverified chair projections. There are zero confirmed metric landmarks; no walls or free-space map are inferred."></a>
-        <figcaption><strong>Figure 1.</strong> Real-history replay, with sessions kept separate. Blue points are <em>camera poses</em>; object projections are unverified. This is not a room occupancy map. <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/9433e164151164ed1801a174255ef73453149b15/docs/evidence/chassis/wheeltec-mecanum/phase1c3-real-robot-semantic-history-v0-2026-10-08">Source &amp; protocol</a> · Click to enlarge.</figcaption>
+        <a href="assets/2026-12-01/memory-admission.jpg" target="_blank" rel="noopener" aria-label="Open the full-size semantic history and admission diagram"><img src="assets/2026-12-01/memory-admission.jpg" width="2428" height="1427" loading="lazy" alt="Semantic history diagram showing raw observations with provenance, evidence across frames, consistency checks, trusted admission, and recovery candidate retrieval."></a>
+        <figcaption><strong>Figure 1.</strong> Semantic history and trusted admission. With valid depth, calibration, and pose, detections can be projected and associated across views. With weaker evidence they remain 2D candidates. Click to enlarge.</figcaption>
       </figure>
-      <p class="evidence-note"><strong>Read-only diagnosis.</strong> All 1,149 replayed states lack sufficient consistency evidence; no reliable recovery anchor is available. Zero supported deviation detections here means <em>not evaluable</em>, not successful navigation. <a href="assets/history-shadow-2026-10-08.png" target="_blank" rel="noopener">View the diagnostic audit</a>.</p>
+      <p class="evidence-note"><strong>Diagnose before updating.</strong> The proposed diagnosis reads a snapshot from before the current frame. The current observation is evaluated for admission afterward. The contribution of task-constrained history still needs to be measured against the raw and frame-filtered alternatives.</p>
     </div></section>
     <section id="room-map" class="section"><div class="container">
-      <h2>Real-Robot Room Survey</h2>
-      <p class="intro">A human-controlled survey now provides an actual occupancy grid and synchronized sensor records: approximately <strong>229 seconds</strong>, <strong>2,747 laser scans</strong>, and <strong>225 RGB keyframes</strong>. Collection is complete; room-map acceptance is not.</p>
+      <h2>Recovery Anchors and Robot Platform</h2>
+      <p class="intro">The prototype can retrieve the nearest trusted state. The proposed selector also checks reachability, traceability, and compatibility with the current subgoal, then ranks eligible candidates by landmark distinctiveness, historical support, and return cost.</p>
       <figure class="paper-figure wide-figure">
-        <a href="assets/room-survey-2026-10-09.png" target="_blank" rel="noopener" aria-label="Open the full-resolution room survey evidence"><img src="assets/room-survey-2026-10-09.png" width="1960" height="1260" loading="lazy" alt="Actual room survey output: an occupancy grid with radial streaks, an estimated trajectory, and two original RGB views of chairs and desks. Room review is pending and object detection was not run."></a>
-        <figcaption><strong>Figure 2.</strong> Recorded occupancy grid and original camera views, 9 October 2026. The plotted trajectory and path length are estimates, not ground truth. This is not a validated semantic map. <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/18957ee8ec62470ac2d57dbe72c6c7ab0d437dc9/docs/evidence/chassis/wheeltec-mecanum/room-map-v1-live-survey-2026-10-09">Capture protocol &amp; source</a> · Click to enlarge.</figcaption>
+        <a href="assets/2026-12-01/anchor-recovery.jpg" target="_blank" rel="noopener" aria-label="Open the full-size deviation diagnosis and anchor recovery diagram"><img src="assets/2026-12-01/anchor-recovery.jpg" width="2396" height="1292" loading="lazy" alt="Example route with a wrong branch, a return to an earlier anchor, and a separate check of the landmark and task progress before continuing."></a>
+        <figcaption><strong>Figure 2.</strong> Proposed sequence for locating the deviation, selecting an anchor, returning, and verifying recovery with a fresh observation. Click to enlarge.</figcaption>
       </figure>
-      <p class="evidence-note"><strong>Map review pending.</strong> Radial streaks and inconsistent return estimates prevent a reliable geometry claim. Object detection was not run, and no metric landmark has been verified. This separate survey does not extend the 1,149-state historical replay; all robot movement was human-controlled.</p>
+      <p class="evidence-note"><strong>Controlled spatial return demonstrated.</strong> The experiment shows that the platform can return to a selected location under controlled conditions. Independent semantic verification and resumption of the original task remain open.</p>
       <div id="heading-audit" class="evidence-followup">
-        <h3>Why heading evidence matters</h3>
-        <p class="intro">The recorded fused heading stayed at zero despite turns in raw odometry. An isolated A/B test of the actual extended Kalman filter (EKF) enabled only odometry angular-velocity fusion. The candidate still failed: heading changed by <strong>−0.077 rad</strong>, versus <strong>−7.122 rad</strong> in the recorded input.</p>
+        <h3>Platform and controlled method demonstration</h3>
+        <p class="intro">The video introduces the RabbitNav platform and uses a rendered indoor scene to explain how a robot could use historical evidence to choose a return point.</p>
         <figure class="paper-figure wide-figure">
-          <a href="assets/ekf-heading-ab-2026-10-09.png" target="_blank" rel="noopener" aria-label="Open the full-resolution isolated EKF heading comparison"><img src="assets/ekf-heading-ab-2026-10-09.png" width="1920" height="1120" loading="lazy" alt="Two measured time-series plots compare recorded raw odometry, historical fused output, and isolated actual EKF baseline and candidate runs. The candidate heading response remains near zero rather than following the recorded turns."></a>
-          <figcaption><strong>Figure 3.</strong> Actual EKF runs on identical recorded odometry, changing only the angular-velocity input flag. Raw odometry is a reference, not orientation ground truth; the candidate was not deployed. <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/18957ee8ec62470ac2d57dbe72c6c7ab0d437dc9/docs/evidence/chassis/wheeltec-mecanum/ekf-isolated-heading-ab-v1-2026-10-09">A/B protocol &amp; source</a> · Click to enlarge.</figcaption>
+          <video class="paper-video" controls playsinline preload="none" width="1920" poster="assets/2026-12-01/platform-method-demo.jpg" aria-label="RabbitNav platform introduction and rendered method demonstration"><source src="assets/2026-12-01/platform-method-demo.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="assets/2026-12-01/platform-method-demo.mp4">Open the platform and method video</a>.</video>
+          <figcaption><strong>Platform and method video · 1 min 16 s.</strong> The animation illustrates the proposed observation, diagnosis, and return sequence. <a href="assets/2026-12-01/platform-method-demo.jpg" target="_blank" rel="noopener">View platform frame (00:11)</a> · <a href="assets/2026-12-01/platform-method-demo.mp4">Open full video</a>.</figcaption>
         </figure>
-        <p class="evidence-note"><strong>Supported finding, not a completed fix.</strong> The driver reports angular-velocity variance of 1,000 whenever any velocity component is nonzero; the source, executable constants, and recorded messages agree. This explains strong down-weighting in the tested candidate, not the sole cause of every map artifact. <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/18957ee8ec62470ac2d57dbe72c6c7ab0d437dc9/docs/evidence/chassis/wheeltec-mecanum/wheeltec-angular-covariance-audit-2026-10-09">Source audit</a>.</p>
-        <p class="evidence-note"><strong>Latest IMU check.</strong> A separate stationary recording received 500 raw inertial measurement unit (IMU) messages at approximately 20 Hz. The filtered IMU topic selected by the EKF had no publisher. Static screening is complete, but turning response and measurement reliability remain unverified; no fusion candidate has been selected. <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/96d146e0d9822cdd71e601b2b376057cedd8f147/docs/evidence/chassis/wheeltec-mecanum/wheeltec-real-imu-chain-v1-2026-10-09">Stationary evidence &amp; original plots</a>.</p>
-        <p class="table-note">Next: record synchronized IMU and odometry during a separately authorized, controlled turn with an independent angle reference, before selecting another fusion candidate or accepting the room map.</p>
+        <p class="evidence-note"><strong>Simulation integration · 1 December 2026.</strong> The independent ROS 2 Humble and Gazebo Fortress package passed integrity and offline checks and installed successfully. Six native packages built. The native test suite recorded 84 failures and 16 skips. This round produced no eligible online capture with synchronized sensor streams.</p>
+        <p class="table-note">Earlier archived simulation data yielded an aligned RGB, depth, camera calibration, and odometry sample. Online integration through the shared robot interface remains to be verified.</p>
       </div>
     </div></section>
     <section id="results" class="section section-alt"><div class="container">
       <h2>Experimental Evidence</h2>
       <div class="video-container replay-figure" id="case-video">
-        <video class="paper-video" controls muted playsinline preload="metadata" poster="assets/g1-instruction-order.png" aria-label="Instruction-order violation controlled MP3D replay video"><source src="assets/g1-global-trajectory-h264.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="assets/g1-global-trajectory-h264.mp4">Open the replay</a>.</video>
-        <p class="figure-caption"><strong>Video 1.</strong> Controlled MP3D instruction-order violation. Plotted points are sparse reference waypoints; “correction triggered” is a replay decision, not an executed robot recovery.</p>
+        <video class="paper-video" controls playsinline preload="none" poster="assets/2026-12-01/gazebo-retest.jpg" aria-label="Full Gazebo scene recording with robot motion and terminal output"><source src="assets/2026-12-01/gazebo-retest.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="assets/2026-12-01/gazebo-retest.mp4">Open the Gazebo recording</a>.</video>
+        <p class="figure-caption"><strong>Gazebo scene recording · 4 min 58 s.</strong> The full recording shows the robot moving between rooms alongside the terminal output. The experimental record gives the scored outcomes. <a href="https://fcn2t7zlog3v.feishu.cn/docx/Ii6edcqkUo780uxIq1icxczKnXf#doxcnbEFha4X6INp1AQiUXhXVvf" target="_blank" rel="noopener noreferrer">Retest record and analysis</a>.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Experimental evidence table; scroll horizontally on small screens"><table class="results-table">
-        <caption>Different evaluation scopes; no combined benchmark-improvement claim.</caption>
+        <caption>Observed outcomes and their evaluation scope.</caption>
         <thead><tr><th scope="col">Evaluation</th><th scope="col">Observed result</th><th scope="col">Evidence boundary</th></tr></thead>
         <tbody>
-          <tr><td>Controlled MP3D · 5 scenes / 5 episodes</td><td>3/4 deviation types detected; 0/34 normal reference points alerted</td><td>Small mechanism study; a 2.44 m pose jump was missed</td></tr>
-          <tr><td>Paired CMA navigation A/B · 110 episodes</td><td>SR tied; SPL and nDTW did not improve</td><td>No demonstrated navigation gain</td></tr>
-          <tr><td>WheelTec · manual-move Trial 1R</td><td>Same chair: obj_0000 → obj_0034</td><td>Identity persistence failed; cause remains inconclusive</td></tr>
-          <tr><td>Real-history read-only diagnosis · 8 Oct</td><td>1,149/1,149 states: insufficient evidence; 0 reliable anchors</td><td>Diagnosis not evaluable; not a zero-error result</td></tr>
-          <tr><td>Manual room survey · 9 Oct</td><td>2,747 scans; 225 RGB keyframes; occupancy grid captured</td><td>Geometry review pending; no verified metric landmarks</td></tr>
-          <tr><td>Isolated actual EKF A/B · 9 Oct</td><td>Candidate heading: −0.077 rad; recorded input: −7.122 rad</td><td>Candidate failed; no deployment or ground-truth accuracy claim</td></tr>
-          <tr><td>Stationary IMU input audit · 9 Oct</td><td>500 raw messages at ≈20 Hz; filtered topic has no publisher</td><td>Turning response and reliability unverified; no fusion candidate</td></tr>
+          <tr><td>Gazebo · original RGB route</td><td>9/9 faults missed; 69/69 decisions reported insufficient evidence; 0/9 valid anchors</td><td>Original RGB route did not support reliable diagnosis or anchor selection</td></tr>
+          <tr><td>Gazebo · more recognizable starts</td><td>Premature STOP: 3/3 alerted and returned. Normal STOP: 3/3 false alerts</td><td>The protocol suppressed returns on the normal STOP cases</td></tr>
+          <tr><td>Aligned action windows</td><td>3/3 abnormal windows detected; 0/3 normal windows alerted</td><td>Six controlled windows; evidence for the transition check only</td></tr>
+          <tr><td>Frozen anchor archive</td><td>0/177 candidates annotated by a human</td><td>Anchor-selection accuracy has yet to be measured</td></tr>
+          <tr><td>Thesis draft recheck · R68</td><td>1 detection match in 10 scorable instance frames; zero scorable same-class cross-view pairs</td><td>No eligible task-level runs or measured gains</td></tr>
+          <tr><td>Earlier paired CMA navigation A/B · 110 episodes</td><td>Success rate tied; SPL and nDTW did not improve</td><td>No demonstrated navigation gain on this earlier benchmark</td></tr>
         </tbody>
       </table></div>
-      <p class="table-note">SR: success rate · SPL: success weighted by path length · nDTW: normalized dynamic time warping.</p>
+      <p class="table-note">SPL: success weighted by path length · nDTW: normalized dynamic time warping.</p>
       <details class="supplement" id="qualitative">
-        <summary>Failure cases &amp; additional replays</summary>
-        <p>Human-confirmed views of the same chair before and after manual movement. The ID change remains a failure, not evidence of successful relocalization.</p>
+        <summary>Engineering diagrams &amp; earlier evidence</summary>
+        <p>The project uses separate memory, diagnosis and recovery, and execution layers. The interface design connects Gazebo, archived replay, and the physical robot to the same research pipeline.</p>
         <div class="image-pair">
-          <figure class="paper-figure"><img src="assets/trial1r-chair-before-2026-09-28.png" width="640" height="480" loading="lazy" alt="Same chair before manual movement in Trial 1R, with a yellow detection box."><figcaption><strong>Before movement.</strong> obj_0000</figcaption></figure>
-          <figure class="paper-figure"><img src="assets/trial1r-chair-after-2026-09-28.png" width="640" height="480" loading="lazy" alt="Same human-confirmed chair after manual movement in Trial 1R, assigned a new object ID."><figcaption><strong>After movement.</strong> obj_0034</figcaption></figure>
+          <figure class="paper-figure"><a href="assets/2026-12-01/layered-architecture.jpg" target="_blank" rel="noopener"><img src="assets/2026-12-01/layered-architecture.jpg" width="2462" height="1253" loading="lazy" alt="Three-layer architecture showing memory, diagnosis and recovery decisions, and execution with verification after return."></a><figcaption><strong>Three-layer architecture.</strong> Verification follows the return to an anchor.</figcaption></figure>
+          <figure class="paper-figure"><a href="assets/2026-12-01/simulation-interfaces.jpg" target="_blank" rel="noopener"><img src="assets/2026-12-01/simulation-interfaces.jpg" width="2043" height="2499" loading="lazy" alt="Simulation and hardware interface diagram linking the navigation policy, robot gateway, adapters, and ROS 2 topics."></a><figcaption><strong>Simulation and robot interfaces.</strong> Shared interfaces are defined. Online equivalence remains to be tested.</figcaption></figure>
         </div>
-        <p class="supplement-links" id="demo"><a href="assets/g2-pose-jump-h264.mp4">Pose-jump miss video</a> · <a href="assets/g5-spatial-conflict-h264.mp4">Spatial-conflict replay video</a> · <a href="assets/trial1r-selected-depth-2026-09-28.png">Historical depth trace</a></p>
-        <p class="supplement-limit">These controlled videos and the depth trace do not establish a physical error cause or autonomous recovery. The 8 October live diagnostic attempt stopped at its initialization memory limit before processing any frames.</p>
+        <p class="supplement-links" id="demo"><a href="assets/g2-pose-jump-h264.mp4">Earlier pose-jump miss</a> · <a href="assets/g5-spatial-conflict-h264.mp4">Earlier spatial-conflict replay</a> · <a href="evidence-2026-10-09.md">October real-robot evidence</a></p>
+        <p class="supplement-limit">The earlier physical-robot records document unstable landmark identity and heading estimation during mapping. They provide context for the current research and remain available in the archive.</p>
       </details>
     </div></section>
     <section id="resources" class="section"><div class="container prose">
       <h2>Resources</h2>
-      <p class="resource-links"><a href="https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e" target="_blank" rel="noopener noreferrer">Thesis framework</a> · <a href="https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg" target="_blank" rel="noopener noreferrer">Experimental ledger</a> · <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/96d146e0d9822cdd71e601b2b376057cedd8f147" target="_blank" rel="noopener noreferrer">Code snapshot</a> · <a href="evidence-2026-10-09.md">Image provenance</a></p>
+      <p class="resource-links"><a href="https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e" target="_blank" rel="noopener noreferrer">Thesis framework and media source</a> · <a href="https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg" target="_blank" rel="noopener noreferrer">Experimental ledger</a> · <a href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/96d146e0d9822cdd71e601b2b376057cedd8f147" target="_blank" rel="noopener noreferrer">Code snapshot</a> · <a href="evidence-2026-10-09.md">October image provenance</a></p>
       <details class="supplement">
-        <summary>Research mind map</summary>
-        <p>The research question, evidence boundaries, and next experiment, updated 9 October 2026. This is a research outline, not an experimental result.</p>
-        <figure class="paper-figure"><a href="assets/research-mindmap-2026-10-09.svg" target="_blank" rel="noopener"><img src="assets/research-mindmap-2026-10-09.svg" loading="lazy" alt="Research mind map connecting history-aware diagnosis, earlier MP3D and real-history limits, the completed manual room capture, a failed isolated EKF candidate, and the remaining IMU and geometry validation."></a></figure>
-        <p class="supplement-links"><a href="research-mindmap.mmd">Editable Mermaid source</a> · <a href="assets/research-mindmap-2026-10-09.svg" target="_blank" rel="noopener">Full-size diagram</a></p>
+        <summary>Exploratory hierarchical history index</summary>
+        <p>Inspired by FSR-VLN's HMSG, this appendix explores a room → historical view → object index for retrieving recovery candidates. The planned comparison keeps the observations, admission criteria, and verifier fixed while varying the index.</p>
+        <figure class="paper-figure"><a href="assets/2026-12-01/hmsg-index.jpg" target="_blank" rel="noopener"><img src="assets/2026-12-01/hmsg-index.jpg" width="2387" height="1409" loading="lazy" alt="Exploratory hierarchy from room to historic view to object, followed by candidate checks against the original view, task, and reachability."></a></figure>
+        <p class="supplement-links"><a href="https://arxiv.org/html/2509.13733v3#S3" target="_blank" rel="noopener noreferrer">FSR-VLN method reference</a> · <a href="assets/2026-12-01/hmsg-index.jpg" target="_blank" rel="noopener">Full-size diagram</a></p>
       </details>
     </div></section>
   </main>
@@ -139,7 +141,7 @@
   <footer class="footer">
     <a class="footer-github" href="https://github.com/lijinghai/history-aware-mp3d-vln/tree/real-robot-integration" target="_blank" rel="noopener noreferrer" aria-label="Rabbit-RobotNav research code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.02 8.02 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
     <p>Page layout inspired by the <a href="https://apex-bjut.github.io/Taga-VLM/">TagaVLM project page</a>. Research content, figures, and videos © Jinghai Li.</p>
-    <p class="footer-meta">Rabbit-RobotNav · Master's thesis project · Media updated 23 October 2026 · Experimental evidence through 9 October 2026</p>
+    <p class="footer-meta">Rabbit-RobotNav · Master's thesis project · Thesis framework and media updated 1 December 2026</p>
   </footer>
 </body>
 </html>

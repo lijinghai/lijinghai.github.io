@@ -4,6 +4,16 @@ Jinghai Li 的个人主页，按 Lain 主页的灰白／深灰配色、蓝色强
 
 ## 最近更新
 
+### 2026-12-01 - Rabbit-RobotNav 更新开题图文与演示
+
+[Rabbit-RobotNav 项目页](RabbitRobotNav/)依据[飞书论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)更新研究内容。原有导航、样式表、章节顺序、结果表格和折叠区继续使用。页面顶部使用飞书总框架图，正文补充可信历史准入、时序诊断、回锚复核和工程接口。旧素材与记录仍可通过历史证据链接或仓库追溯。
+
+- **关键文件与素材：** `RabbitRobotNav/index.html` 更新文字、配图、视频和实验来源。版本目录 `RabbitRobotNav/assets/2026-12-01/` 收录 7 张飞书原图、3 段完整视频及各自的封面，平台特写取自平台演示 00:11。图示裁去导出画布的空白，视频转为网页使用的 1080p MP4，并保留原有音轨。
+- **实验范围：** 结果表保留原始 RGB 路线的漏检、改用可识别起点后的误报，以及受控转移检查和空间返回的适用范围。正式任务级增益、语义复核和任务续行仍待验证。
+- **实际验证：** Chrome 在 1440×900、768×1024、390×844 和 320×844 检查了展开与收起状态，无页面横向溢出。7 张图、3 张封面和 18 个站内资源通过读取。桌面及手机视口下三段视频均能播放并跳转到中段，完整文件解码通过，页面未报告控制台错误。`git diff --check` 通过。
+
+![Rabbit-RobotNav 页面实际渲染的飞书总框架图与原有图注排版](docs/images/updates/2026-12-01-rabbitnav-content/framework-desktop.png)
+
 ### 2026-11-05 - RabbitRobot 增加扫地机 V2.0 图文档案
 
 在 [RabbitRobot 首页](RabbitRobot/#sweeper-v2)的 AMR2 实物卡片之后、V1.0 之前新增扫地机 V2.0，并在项目矩阵补充对应入口。[V2.0 详情页](RabbitRobot/projects/rabbitrobot-sweeper-v2.html)沿用原有项目详情模板和公共样式，按平台功能、硬件改造、真实控制台、现场视频、工程排障和验证记录展开。V2.0 是展示版本，ROS／Web 源码仍链接到已确定的 `baseline/sweeper-real-v1-ros` 与 `baseline/sweeper-real-v1-web` 分支。
