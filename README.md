@@ -4,6 +4,14 @@ Jinghai Li 的个人主页，按 Lain 主页的灰白／深灰配色、蓝色强
 
 ## 最近更新
 
+### 2026-12-01 - 暂时隐藏首页 Rabbit-RobotNav 研究卡片
+
+首页的「研究与工程记录」从 RabbitRobot 工程档案开始展示。根目录 `index.html` 使用现有的隐藏样式暂时收起 Rabbit-RobotNav 主卡片。研究方向中的简短链接和[独立详情页](RabbitRobotNav/)仍可访问。
+
+Chrome 在 1440×900、768×1024、390×844 和 320×844 下验证了中英文视图、中文深色主题、记录导航与相邻卡片。隐藏卡片不占空间，区域没有横向溢出，控制台没有报错。详情页直接访问返回 HTTP 200。
+
+![个人首页隐藏研究卡片后的桌面浏览器截图](docs/images/updates/2026-12-01-hide-rabbitrobotnav-home-entry/records-desktop.png)
+
 ### 2026-12-01 - Rabbit-RobotNav 更新开题图文与演示
 
 [Rabbit-RobotNav 项目页](RabbitRobotNav/)依据[飞书论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)更新研究内容。原有导航、样式表、章节顺序、结果表格和折叠区继续使用。页面顶部使用飞书总框架图，正文补充可信历史准入、时序诊断、回锚复核和工程接口。旧素材与记录仍可通过历史证据链接或仓库追溯。
