@@ -4,6 +4,18 @@ Jinghai Li 的个人主页，按 Lain 主页的灰白／深灰配色、蓝色强
 
 ## 最近更新
 
+### 2026-12-08 - RabbitNav × LightNav-0 仿真项目
+
+[首页项目区](index.html#project-lightnav0)新增卡片，预览取自机器人驶向红色台球桌的 6 秒 GIF。系统选择减少动画时显示静态封面。首页时间线新增对应的中英文条目。
+
+[项目详情](RabbitRobot/projects/rabbitnav-lightnav0.html)沿用 R1 Pro 详情的公共样式，加入 AMR V5.1 实车与 Habitat 车模对照、完整演示视频，以及航点预测、可通行区域约束和停车条件的说明。累计行驶 31.62 米及距预设停点约 22 厘米，均来自同一轮 Habitat 仿真。真机闭环与自主偏航恢复仍待验证。
+
+Chrome 在 1440×900、768×1024、390×844 和 320×844 下检查了首页和详情，核对 GIF 与静态封面、语言主题切换、卡片和时间线入口、视频播放与跳转。页面无横向溢出和控制台错误。完整视频为 1080p H.264／AAC，约 2 分 24 秒，保留原解说与字幕，完整解码通过。
+
+![Chrome 实测的首页 RabbitNav 与 LightNav-0 项目卡片](docs/images/updates/2026-12-08-rabbitnav-lightnav0/homepage-card.png)
+
+[详情页视频播放截图](docs/images/updates/2026-12-08-rabbitnav-lightnav0/detail-playback.png)
+
 ### 2026-12-01 - 暂时隐藏首页 Rabbit-RobotNav 研究卡片
 
 首页的「研究与工程记录」从 RabbitRobot 工程档案开始展示。根目录 `index.html` 使用现有的隐藏样式暂时收起 Rabbit-RobotNav 主卡片。研究方向中的简短链接和[独立详情页](RabbitRobotNav/)仍可访问。

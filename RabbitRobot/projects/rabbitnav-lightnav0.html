@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RabbitNav × LightNav-0 | Real2Sim 视觉语言导航</title>
+  <meta name="description" content="Jinghai Li 的 RabbitNav Real2Sim 演示。从自建 AMR V5.1 到 Habitat 车模，记录 LightNav-0 引导的 31.62 米室内导航仿真。">
+  <meta name="author" content="Jinghai Li">
+  <link rel="canonical" href="https://lijinghai.github.io/RabbitRobot/projects/rabbitnav-lightnav0.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RabbitNav × LightNav-0 · Real2Sim 视觉语言导航">
+  <meta property="og:description" content="把自建 AMR V5.1 带入 Habitat，记录从车载视觉、航点预测到红色台球桌旁停车的一轮仿真。">
+  <meta property="og:url" content="https://lijinghai.github.io/RabbitRobot/projects/rabbitnav-lightnav0.html">
+  <meta property="og:image" content="https://lijinghai.github.io/RabbitRobot/images/lightnav0/habitat-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../images/rabbitrobot/RabbitRobot_logo_icon.png">
+  <link rel="stylesheet" href="project-detail.css">
+  <style>
+    .hero h1, .hero .summary { word-break: normal; overflow-wrap: break-word; }
+    .hero-media video { height: auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <nav class="detail-nav" aria-label="项目导航">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../images/rabbitrobot/RabbitRobot_logo_icon.png" alt="RabbitRobot logo" width="28" height="28">
+        <span>Jinghai Li</span>
+      </a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">Selected Work</a>
+        <a href="#work">VLN Work</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#interfaces">Model &amp; Controller</a>
+        <a href="#status">Status</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>RabbitNav × LightNav-0</h1>
+      <p class="subtitle">从自建 AMR 到 Habitat 的视觉语言导航演示</p>
+      <p class="summary">我以自建 AMR V5.1 为原型，在 Habitat 中搭建对应车模，并将 LightNav-0 的航点输出接入一轮室内运动学仿真。机器人从 Matterport3D 场景的一楼房间出发，穿过走廊和门洞，最后在红色台球桌旁停下。此次工作的重点是核对车体建模、视觉观测、航点预测与仿真执行之间的衔接。</p>
+      <div class="meta-row">
+        <span class="meta-pill">Updated · 2026.12.08</span>
+        <span class="meta-pill">Habitat · Matterport3D</span>
+        <span class="meta-pill">Status · Single-route simulation</span>
+      </div>
+      <div class="hero-actions">
+        <a class="button primary" href="#demo">观看完整演示</a>
+        <a class="button" href="#status">查看验证范围</a>
+        <a class="button" href="../../index.html#project-lightnav0">返回主页项目卡片</a>
+      </div>
+    </div>
+    <figure class="hero-media" id="demo">
+      <video controls playsinline preload="metadata" poster="../images/lightnav0/habitat-poster.jpg" width="1920" height="1080" aria-label="AMR V5.1 实车与 Habitat 车模对照，以及 LightNav-0 引导的仿真导航完整视频">
+        <source src="../videos/rabbitnav-lightnav0-habitat.mp4" type="video/mp4">
+        <a href="../videos/rabbitnav-lightnav0-habitat.mp4">打开完整演示视频</a>
+      </video>
+      <figcaption>完整演示约 2 分 24 秒，保留原有中文解说与画面字幕。片头展示实车照片与车模对照，行驶部分是 Habitat 第三人称回放。</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section class="section is-soft" id="work">
+      <div class="container">
+        <h2>从实车建模到仿真执行</h2>
+        <p class="section-lead">把同一轮导航中的模型预测和控制器执行放到一个画面里，便于追踪机器人如何穿过走廊、门洞和房间。</p>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>自建 AMR V5.1 车模</h3>
+            <p>依据实车外观与部件布局，在 Habitat 车模中对应呈现底盘、驱动轮、相机立柱和前后雷达。图像对照用于说明模型来源，传感器精度和动力学仍需另行核验。</p>
+          </article>
+          <article class="feature-card">
+            <h3>车载视觉与局部提示</h3>
+            <p>LightNav-0 使用仿真车载相机画面与局部提示，每轮输出 10 个相对航点。车辆执行一段后更新相机观测，再推理下一段。</p>
+          </article>
+          <article class="feature-card">
+            <h3>航点选择与通行约束</h3>
+            <p>控制器从预测中选出原始航点，并可依据可通行区域调整再执行。回放分别标出预测点和选中的原始点，便于追溯两者与实际行驶路径的关系。</p>
+          </article>
+          <article class="feature-card">
+            <h3>面向长程 VLN 的后续验证</h3>
+            <p>这条跨房间路线提供了观察局部航点如何串联的案例。后续需要在多条路线下检查航点稳定性、偏航识别和恢复，以及接入真实传感器后的表现。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="container">
+        <h2>实车对照与本轮仿真结果</h2>
+        <p class="section-lead">同一层内经过走廊、厨房和起居区，最后进入台球室。控制器以预设停点的到达范围作为停车条件。</p>
+        <figure class="wide-media">
+          <a href="../images/lightnav0/amr-real-to-sim.jpg" aria-label="查看 AMR V5.1 实车与 Habitat 车模对照图">
+            <img src="../images/lightnav0/amr-real-to-sim.jpg" alt="AMR V5.1 实车照片与 Habitat 车模的并列对照，展示车体和传感器的布局" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+          <figcaption>视频片头的实车与车模对照，用于查看底盘、驱动轮、相机立柱及雷达布局。</figcaption>
+        </figure>
+        <div class="metric-grid">
+          <div class="metric-card"><b>31.62 m</b><span>本轮仿真累计行驶距离</span></div>
+          <div class="metric-card"><b>约 22 cm</b><span>停车位置距预设停点</span></div>
+          <div class="metric-card"><b>10</b><span>每轮推理预测的相对航点数</span></div>
+          <div class="metric-card"><b>1 条</b><span>本轮记录的室内仿真路线</span></div>
+        </div>
+        <p class="source-note">数据来自视频记录的单条路线。泛化表现、导航成功率和真机停车精度仍待独立评估。</p>
+      </div>
+    </section>
+
+    <section class="section is-soft" id="interfaces">
+      <div class="container">
+        <h2>怎样读懂回放中的航点</h2>
+        <table class="interface-table verification-table">
+          <thead><tr><th scope="col">验证对象</th><th scope="col">结果</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+            <tr><td>相机视角</td><td>仿真车载相机</td><td>模型读取车载视角，演示以第三人称画面展示机器人及其周边。</td></tr>
+            <tr><td>绿色航点</td><td>模型预测</td><td>每轮相对于车体预测 10 个航点，随新观测更新。</td></tr>
+            <tr><td>黄色航点</td><td>选中的原始航点</td><td>控制器可在可通行区域内调整选中的点，再执行一段运动。</td></tr>
+            <tr><td>停车</td><td>控制器判定</td><td>进入预设停点范围后结束行驶。模型仅凭语言和视觉自主判断终点的能力仍待单独验证。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="container">
+        <h2>验证范围与研究进度</h2>
+        <table class="interface-table verification-table">
+          <thead><tr><th scope="col">验证对象</th><th scope="col">结果</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+            <tr><td>Real2Sim 平台复刻</td><td>已展示</td><td>保留自建实车与 Habitat 车模的对照，以及完整仿真导航视频。</td></tr>
+            <tr><td>室内航点导航</td><td>单路线演示</td><td>在局部提示、可通行区域约束和预设停点条件下，记录一轮完整的运动学仿真。</td></tr>
+            <tr><td>长程 VLN 与真机</td><td>待验证</td><td>跨场景性能、仅凭语言执行全程任务、真机闭环与自主偏航恢复仍需实验。</td></tr>
+          </tbody>
+        </table>
+        <p class="source-note">本页依据 AMR V5.1 实车照片、车模对照与所附视频编写。LightNav-0 是本次接入的已有模型，我的工作集中在车体复刻、模型航点与仿真控制的衔接及演示记录。</p>
+        <div class="source-actions">
+          <a class="button primary" href="../../index.html#project-lightnav0">返回主页</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Jinghai Li · RabbitNav × LightNav-0 · Habitat 单路线仿真记录</footer>
+</body>
+</html>
