@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EDULITE A3 LeRobot VLA Testbed | RabbitRobot</title>
-  <meta name="description" content="RabbitRobot EDULITE A3 LeRobot VLA Testbed：自制 3D 打印 7 自由度机械臂、Python SDK、ROS2 Control、MoveIt2/RViz、SocketCAN、重力补偿与 LeRobot pi0.5 接入调试记录。">
+  <title>EDULITE A3 · 机械臂装配与运动规划 | RabbitRobot</title>
+  <meta name="description" content="我按 RobStride EDULITE A3 的设计打印并装配机械臂，接入上游 Python SDK 和 ROS 2 驱动，通过 CAN 联调关节，在 MoveIt 2 与 RViz 核对规划轨迹。">
   <link rel="icon" type="image/png" href="../images/rabbitrobot/RabbitRobot_logo_icon.png">
   <link rel="stylesheet" href="project-detail.css">
 </head>
@@ -25,51 +25,50 @@
 
   <header class="hero">
     <div>
-      <p class="kicker">Manipulation / VLA / Real Arm</p>
-      <h1>EDULITE A3 <br class="mobile-break">LeRobot VLA <br class="mobile-break">Testbed</h1>
-      <p class="subtitle">自制 3D 打印机械臂<br>LeRobot pi0.5 <br class="mobile-break">真实具身操作平台</p>
+      <p class="kicker">Robotic Arm / Hardware Integration</p>
+      <h1>EDULITE A3</h1>
+      <p class="subtitle">3D 打印与装配<br>CAN 联调与运动规划</p>
       <p class="summary">
-        这是 RabbitRobot 从“会移动、会导航”继续走向“能看见、能理解、能操作”的机械臂分支。我围绕灵足 A3 / EDULITE_A3 自己完成 3D 打印与装配，把 7 自由度真实机械臂接入 SocketCAN、Python SDK、ROS2 Control、MoveIt2/RViz 和 LeRobot pi0.5 调试链路，用真实硬件验证 VLA 不是只停留在论文或模拟器里。
+        我按 RobStride EDULITE A3 的设计打印结构件、装配关节并接线，用上游 Python SDK 和 ROS 2 驱动接入实臂。我通过 CAN 检查电机反馈，在 MoveIt 2 与 RViz 中核对规划轨迹。
       </p>
       <div class="meta-row">
         <span class="meta-pill">Time · 2026.04</span>
         <span class="meta-pill">Build · 自制 3D 打印机械臂</span>
         <span class="meta-pill">Control · Python SDK + ROS2</span>
-        <span class="meta-pill">VLA · LeRobot pi0.5</span>
       </div>
       <div class="hero-actions">
         <a class="button primary" href="../index.html#projects">Back to RabbitRobot</a>
-        <a class="button" href="https://github.com/RobStride/EDULITE_A3" target="_blank" rel="noopener noreferrer">EDULITE_A3 Base</a>
+        <a class="button" href="https://github.com/RobStride/EDULITE_A3" target="_blank" rel="noopener noreferrer">RobStride / EDULITE_A3 · Upstream</a>
         <a class="button" href="rabbitrobot-arm.html">Arm Research Line</a>
       </div>
     </div>
     <figure class="hero-media">
-      <img src="../images/rabbitrobot/edulite_a3_lerobot_vla_demo.gif" alt="Self-built EDULITE A3 robotic arm moving during LeRobot VLA debugging" loading="eager">
-      <figcaption>真实机械臂调试片段：先把自制硬件、CAN 通信、关节控制和现场运动跑通，再把视觉、语言目标和动作策略接入 LeRobot / VLA 实验链路。</figcaption>
+      <img src="../images/rabbitrobot/edulite_a3_lerobot_vla_demo.gif" alt="EDULITE A3 joint motion during hardware integration" loading="eager">
+      <figcaption>实臂联调录像，展示关节运动。</figcaption>
     </figure>
   </header>
 
   <main>
     <section class="section">
       <div class="container">
-        <p class="kicker">Recruiter Quick Read</p>
-        <h2>这不是一个只会跑 Demo 的机械臂项目</h2>
+        <p class="kicker">Hardware and control</p>
+        <h2>从装配接线到关节联调</h2>
         <div class="proof-grid">
           <p class="proof-card">
-            <b>7-DOF</b>
-            <span>6 个臂关节 + L7 夹爪，包含真实关节限位、电机方向、力矩/速度限制和末端执行。</span>
+            <b>6 + 1</b>
+            <span>六个臂关节和一个夹爪。我逐项检查电机方向、关节限位和夹爪反馈。</span>
           </p>
           <p class="proof-card">
             <b>3D Printed</b>
-            <span>自己打印、装配和接线，硬件目录保留 STEP、3MF、线束图纸和组装 SOP。</span>
+            <span>根据上游图纸打印结构件，完成装配、供电和线束连接。</span>
           </p>
           <p class="proof-card">
-            <b>200Hz</b>
-            <span>Python SDK 内置后台控制循环，做位置平滑、速度前馈、重力补偿和限位保护。</span>
+            <b>SocketCAN</b>
+            <span>我通过上游 Python SDK 读取电机状态，对照指令检查关节响应。</span>
           </p>
           <p class="proof-card">
-            <b>MoveIt2</b>
-            <span>真实硬件接入 ROS2 Control 与 MoveIt2/RViz，用规划界面验证可达性和轨迹执行。</span>
+            <b>MoveIt 2</b>
+            <span>我在 MoveIt 2 中规划轨迹，用 RViz 对照实臂关节状态。</span>
           </p>
         </div>
       </div>
@@ -82,7 +81,7 @@
         <div class="feature-grid">
           <article class="feature-card">
             <h3>硬件自制与装配</h3>
-            <p>把灵足 A3 机械臂从制造资料变成真实可调试平台：3D 打印结构件、装配关节、连接 Robstride 电机、处理供电、CAN 线束和夹爪执行器。</p>
+            <p>我按 RobStride 的图纸打印结构件，装配关节，连接电源、CAN 线束和夹爪。</p>
             <ul>
               <li><code>hardware/3mf/Edulite_A3.3mf</code></li>
               <li><code>hardware/step/Edulite_A3.step</code></li>
@@ -90,8 +89,8 @@
             </ul>
           </article>
           <article class="feature-card">
-            <h3>纯 Python 控制 SDK</h3>
-            <p>构建可脱离 ROS 使用的机械臂控制层：SocketCAN 直连 Robstride 电机，支持关节控制、轨迹队列、状态读取、零力矩示教和多臂管理。</p>
+            <h3>接入上游 Python SDK</h3>
+            <p>我用 RobStride 提供的 Python SDK 通过 SocketCAN 接入电机，逐个核对关节方向、位置反馈与限位。上游接口包括以下几项。</p>
             <ul>
               <li><code>ELA3Interface</code> 主接口</li>
               <li><code>MoveJ</code> / <code>MoveL</code> / <code>JointCtrl</code></li>
@@ -99,8 +98,8 @@
             </ul>
           </article>
           <article class="feature-card">
-            <h3>ROS2 Control 与 MoveIt2</h3>
-            <p>把机械臂接到研究常用机器人软件栈：URDF、ros2_control 硬件接口、FollowJointTrajectory、MoveIt2 规划组、RViz 可视化和真实硬件 launch。</p>
+            <h3>配置 ros2_control 与 MoveIt 2</h3>
+            <p>我使用上游硬件接口和规划配置接入实臂，并对照 RViz 中的关节状态检查轨迹。以下是用到的上游组件和接口。</p>
             <ul>
               <li><code>el_a3_hardware</code> 硬件接口插件</li>
               <li><code>el_a3_moveit_config</code> 规划配置</li>
@@ -108,75 +107,8 @@
             </ul>
           </article>
           <article class="feature-card">
-            <h3>VLA / LeRobot 接入调试</h3>
-            <p>围绕 LeRobot pi0.5 准备真实桌面操作链路，把相机观察、语言任务、动作轨迹和真实执行结果组织成后续可训练、可评估的数据闭环。</p>
-            <ul>
-              <li>视觉观察 + 语言目标 + 动作序列</li>
-              <li>真实失败样例和恢复分析</li>
-              <li>从导航 VLN 延伸到操作 VLA</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="kicker">System Map</p>
-        <h2>系统能力图</h2>
-        <div class="system-map" aria-label="EDULITE A3 VLA system map">
-          <div class="map-column">
-            <div class="map-node">
-              <b>自制硬件</b>
-              <span>3D 打印结构、线束、供电、7 个 Robstride 电机、L7 夹爪。</span>
-            </div>
-            <div class="map-node">
-              <b>底层通信</b>
-              <span>SocketCAN / SLCAN、CAN 2.0 扩展帧、1 Mbps、反馈接收线程。</span>
-            </div>
-          </div>
-          <div class="map-center">
-            <b>EDULITE A3<br>LeRobot VLA Testbed</b>
-            <span>真实机械臂具身操作验证平台</span>
-          </div>
-          <div class="map-column">
-            <div class="map-node">
-              <b>机器人软件栈</b>
-              <span>Python SDK、ROS2 Control、MoveIt2、RViz、FollowJointTrajectory。</span>
-            </div>
-            <div class="map-node">
-              <b>VLA 实验线</b>
-              <span>相机观察、语言目标、动作输出、成功/失败样例、LeRobot pi0.5。</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section is-soft">
-      <div class="container">
-        <p class="kicker">Control Chain</p>
-        <h2>从语言任务到真实机械臂动作</h2>
-        <div class="pipeline">
-          <article>
-            <h3>1. Task</h3>
-            <p>把“抓取桌面物体”“移动到目标位置”这类语言目标整理为可复现实验任务。</p>
-          </article>
-          <article>
-            <h3>2. Observation</h3>
-            <p>采集机械臂视角/外部相机画面，保留物体、末端、桌面和失败状态。</p>
-          </article>
-          <article>
-            <h3>3. LeRobot pi0.5</h3>
-            <p>接入 VLA 策略调试，把视觉与语言条件转成动作或中间目标。</p>
-          </article>
-          <article>
-            <h3>4. Planner / SDK</h3>
-            <p>将策略输出落到 MoveIt2 规划或 Python SDK 轨迹控制，处理速度、限位和可达性。</p>
-          </article>
-          <article>
-            <h3>5. Real Arm</h3>
-            <p>通过 CAN 下发到真实电机，记录关节反馈、力矩、执行偏差和恢复过程。</p>
+            <h3>核对实臂运动</h3>
+            <p>我把实臂的关节反馈与 RViz 中的规划轨迹放在一起检查，逐项核对关节转向和活动范围。</p>
           </article>
         </div>
       </div>
@@ -189,163 +121,20 @@
         <div class="evidence-grid">
           <figure>
             <img src="../images/rabbitrobot/edulite_a3_real_arm_frame.jpg" alt="Self-built EDULITE A3 robotic arm on the lab desk" loading="lazy" decoding="async">
-            <figcaption>自制 3D 打印机械臂实拍：桌面场景、末端执行器和物体共同构成后续 LeRobot 数据采集环境。</figcaption>
+            <figcaption>装配完成的 EDULITE A3 机械臂和末端夹爪。</figcaption>
           </figure>
           <figure>
             <img src="../images/rabbitrobot/edulite_a3_moveit_planning.jpg" alt="EDULITE A3 MoveIt2 RViz motion planning interface" loading="lazy" decoding="async">
-            <figcaption>MoveIt2 / RViz MotionPlanning：检查 planning group、末端目标、关节状态、碰撞约束和路径可达性。</figcaption>
+            <figcaption>在 RViz 中查看 MoveIt 2 规划的轨迹、末端目标和关节状态。</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section is-soft">
-      <div class="container grid-2">
-        <div>
-          <p class="kicker">Engineering Difficulty</p>
-          <h2>这个项目难在哪里</h2>
-          <ul class="highlight-list">
-            <li><b>机械、电子、控制、AI 同时打通：</b>不是只训练模型，也不是只搭页面，而是把 3D 打印硬件、电机总线、运动控制、规划软件和 VLA 接入放在同一台真实机器上。</li>
-            <li><b>真实机械臂比仿真更难：</b>需要处理关节方向、限位、速度、抖动、供电、线束、CAN 接口、反馈延迟和末端不可达等问题。</li>
-            <li><b>既能做底层，也能接研究：</b>底层有 CAN 驱动、200Hz 控制循环和 ros2_control；上层能接 MoveIt2、RViz、LeRobot pi0.5 和视觉语言动作任务。</li>
-            <li><b>把失败变成数据：</b>抓取偏差、轨迹抖动、目标不可达、恢复失败都可以沉淀为后续 VLA 训练与评估材料。</li>
-          </ul>
-        </div>
-        <aside>
-          <p class="kicker">Stack / Keywords</p>
-          <h2>关键词</h2>
-          <div class="stack">
-            <span class="tag">EDULITE_A3</span>
-            <span class="tag">灵足 A3</span>
-            <span class="tag">3D Printing</span>
-            <span class="tag">SocketCAN</span>
-            <span class="tag">Python SDK</span>
-            <span class="tag">ROS2 Control</span>
-            <span class="tag">MoveIt2</span>
-            <span class="tag">RViz</span>
-            <span class="tag">Pinocchio RNEA</span>
-            <span class="tag">LeRobot pi0.5</span>
-            <span class="tag">VLA</span>
-            <span class="tag">Embodied Manipulation</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="kicker">Code Evidence</p>
-        <h2>代码仓库里的硬证据</h2>
-        <table class="interface-table">
-          <thead>
-            <tr>
-              <th>模块</th>
-              <th>我展示的能力</th>
-              <th>对应工程证据</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Hardware Manufacturing</td>
-              <td>从 3D 模型、打印文件、线束和 SOP 到真实机械臂装配。</td>
-              <td><code>hardware/step/</code>、<code>hardware/3mf/</code>、<code>hardware/wiring/</code>、<code>hardware/assembly_sop/</code></td>
-            </tr>
-            <tr>
-              <td>Python SDK</td>
-              <td>纯 Python 控制接口，支持关节控制、轨迹执行、反馈读取、重力补偿和多臂管理。</td>
-              <td><code>el_a3_sdk/el_a3_sdk/interface.py</code>、<code>trajectory.py</code>、<code>arm_manager.py</code></td>
-            </tr>
-            <tr>
-              <td>CAN Driver</td>
-              <td>SocketCAN / SLCAN 底层通信，直接面向 Robstride 电机反馈和控制帧。</td>
-              <td><code>can_driver.py</code>、<code>slcan_can_driver.py</code>、<code>scripts/auto_detect_can.py</code></td>
-            </tr>
-            <tr>
-              <td>ROS2 Control</td>
-              <td>真实硬件接口、控制器切换、调试 topic、关节轨迹 action 和零力矩控制器。</td>
-              <td><code>el_a3_hardware</code>、<code>ROS_INTERFACE_REFERENCE.md</code>、<code>HARDWARE_INTERFACE.md</code></td>
-            </tr>
-            <tr>
-              <td>MoveIt2 / RViz</td>
-              <td>URDF、planning group、运动学、OMPL 规划、真实硬件 MoveIt launch 与路点测试。</td>
-              <td><code>el_a3_moveit_config</code>、<code>test_moveit_waypoints.py</code>、<code>EDULITE-A3.urdf</code></td>
-            </tr>
-            <tr>
-              <td>Calibration / Safety</td>
-              <td>Pinocchio RNEA 重力补偿、惯量/重力标定、限位保护、零力矩拖动示教。</td>
-              <td><code>gravity_calibration.py</code>、<code>pinocchio_gravity_calibration.py</code>、<code>dynamics_calibration.py</code></td>
-            </tr>
-            <tr>
-              <td>Teleop / Data</td>
-              <td>Xbox 遥操作、主从跟随、多 CAN 调试，为 LeRobot 数据采集准备人工示教入口。</td>
-              <td><code>el_a3_teleop</code>、<code>teleop_master_slave.py</code>、<code>XBOX_HOW_TO_USE.md</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section is-soft">
-      <div class="container">
-        <p class="kicker">Innovation</p>
-        <h2>创新点与项目亮点</h2>
-        <div class="feature-grid compact">
-          <article class="feature-card">
-            <h3>低成本真实 VLA 平台</h3>
-            <p>用自制 3D 打印机械臂承接 LeRobot pi0.5，而不是依赖昂贵工业臂，让 VLA 研究可以在真实桌面场景快速迭代。</p>
-          </article>
-          <article class="feature-card">
-            <h3>双栈控制架构</h3>
-            <p>同一台机械臂同时支持纯 Python SDK 和 ROS2/MoveIt2，既方便快速实验，也能接入标准机器人研究工具链。</p>
-          </article>
-          <article class="feature-card">
-            <h3>可观测的硬件调试</h3>
-            <p>通过关节状态、力矩反馈、重力补偿 topic、控制器状态和真实视频，把“为什么失败”变成可分析数据。</p>
-          </article>
-          <article class="feature-card">
-            <h3>从 VLN 到 VLA 的延伸</h3>
-            <p>RabbitRobot 的主线不是只做导航：AMR/机器狗负责“到达”，机械臂负责“操作”，共同服务真实具身智能系统。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="kicker">Status</p>
-        <h2>当前状态与下一步</h2>
-        <table class="interface-table">
-          <thead>
-            <tr>
-              <th>阶段</th>
-              <th>已经完成 / 正在调试</th>
-              <th>后续会补的公开证据</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Hardware Bring-up</td>
-              <td>机械臂实体、关节、电机、线束、CAN 接口和基础运动已经进入实机调试。</td>
-              <td>更多装配细节、关键部件照片、接线图和安全边界记录。</td>
-            </tr>
-            <tr>
-              <td>Control / Planning</td>
-              <td>Python SDK、ROS2 Control、MoveIt2/RViz 和真实硬件规划链路已具备展示证据。</td>
-              <td>控制器状态截图、轨迹误差记录、MoveIt 路点测试和完整 launch 流程。</td>
-            </tr>
-            <tr>
-              <td>LeRobot VLA</td>
-              <td>围绕 pi0.5 做真实机械臂接入调试，准备视觉帧、语言目标和动作序列。</td>
-              <td>任务定义、数据集结构、replay 视频、成功/失败统计和策略评估结果。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
-    <div class="container">RabbitRobot · EDULITE A3 LeRobot VLA Testbed · 自制 3D 打印机械臂具身操作记录页。</div>
+    <div class="container">RabbitRobot · EDULITE A3 · 机械臂装配与实机联调</div>
   </footer>
 </body>
 </html>

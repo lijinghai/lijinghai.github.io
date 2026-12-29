@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RabbitRobot_Arm | RabbitRobot</title>
-  <meta name="description" content="Arm 项目面向具身智能操作能力储备，围绕 RoArm、SO100/SO101、LeRobot、ACT、SmolVLA、MoveIt2 和真实机械臂数据采集展开。">
+  <meta name="description" content="记录 RoArm 与 SO100/SO101 的硬件选型、驱动配置、MoveIt 2 运动规划与实臂数据采集。">
   <link rel="icon" type="image/png" href="../images/rabbitrobot/RabbitRobot_logo_icon.png">
   <link rel="stylesheet" href="project-detail.css">
 </head>
@@ -28,7 +28,7 @@
       <p class="kicker">操作能力扩展</p>
       <h1>RabbitRobot_Arm</h1>
       <p class="subtitle">具身智能机械臂</p>
-      <p class="summary">Arm 项目面向具身智能操作能力储备，围绕 RoArm、SO100/SO101、LeRobot、ACT、SmolVLA、MoveIt2 和真实机械臂数据采集展开。</p>
+      <p class="summary">记录 RoArm 与 SO100/SO101 的硬件选型、驱动配置、MoveIt 2 运动规划与实臂数据采集。</p>
       <div class="meta-row">
         <span class="meta-pill">Time · 2026</span>
         <span class="meta-pill">Source · RabbitRobot_Arm 手记</span>
@@ -46,12 +46,12 @@
         <div>
           <p class="kicker">What It Does</p>
           <h2>项目做的是什么</h2>
-          <ul class="highlight-list"><li>把机械臂硬件、驱动、MoveIt2、Web 控制和数据采集流程放进同一条实验线。</li><li>关注视觉-语言-动作模型在消费级硬件和小型机械臂上的可运行性。</li><li>未来可和 AMR/AMR2 合并成移动操作平台。</li></ul>
+          <ul class="highlight-list"><li>把机械臂硬件、驱动、MoveIt2、Web 控制和数据采集流程放进同一条实验线。</li><li>未来可和 AMR/AMR2 合并成移动操作平台。</li></ul>
         </div>
         <aside>
           <p class="kicker">Stack</p>
           <h2>技术关键词</h2>
-          <div class="stack"><span class="tag">LeRobot</span><span class="tag">ACT</span><span class="tag">SmolVLA</span><span class="tag">MoveIt2</span><span class="tag">ROS2</span><span class="tag">RoArm</span><span class="tag">SO101</span></div>
+          <div class="stack"><span class="tag">MoveIt2</span><span class="tag">ROS2</span><span class="tag">RoArm</span><span class="tag">SO101</span></div>
         </aside>
       </div>
     </section>
@@ -74,7 +74,7 @@
     <section class="section">
       <div class="container">
         <p class="kicker">Media</p>
-        <h2>关键画面</h2>
+        <h2 id="project-gallery">关键画面</h2>
         <div class="gallery">
           <figure>
               <img src="../images/rabbitrobot/aloha_act.gif" alt="RabbitRobot_Arm">
@@ -145,9 +145,6 @@
 <blockquote></blockquote>
 <blockquote></blockquote>
 <blockquote></blockquote>
-<blockquote>## 四、SmolVLA</blockquote>
-<blockquote></blockquote>
-<blockquote>&amp;emsp;LeRobot框架下的一个450M参数的<mark>视觉-语言-动作</mark>模型，训练于社区共享数据集，适合在消费级硬件（如单GPU或MacBook）上运行，性能优于许多大型模型。</blockquote>
 <h2>一、RoArm-M2-S环境配置</h2>
 <blockquote>[!important]</blockquote>
 <blockquote></blockquote>
@@ -172,7 +169,7 @@ sudo apt update &amp;&amp; sudo apt install curl -y</code></pre>
         </div>
         <div class="source-actions">
           <a class="button primary" href="md-preview.html?src=readmes/rabbitrobot-arm.md">Open Local README Snapshot</a>
-          <a class="button" href="https://github.com/lijinghai/RabbitRobot" target="_blank" rel="noreferrer">Source Repository</a>
+          <a class="button" href="#project-gallery">Project Images</a>
           <a class="button" href="../index.html#projects">Back to Project Matrix</a>
         </div>
       </div>

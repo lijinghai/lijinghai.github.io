@@ -4,6 +4,20 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ## 最近更新
 
+### 2026-12-29 · 从偏航诊断到导航评测与真机排障
+
+[首页](index.html#papers)用 MP3D 第三视角回放说明回到原位、认出地点和接续任务的区别。[室内场景复现](index.html#project-real2sim)展示三维扫描到 Isaac Sim 绕障的过程，[自研 AMR](index.html#project-lightnav0)单独说明 Habitat 车模和 Gazebo 控制输出对照。[扫地机](projects/sweeper/index.html#validation)把指定场地的 39 次通过和 7 次失败与另一次查询阻塞排查分开记录。
+
+![第三视角回放、场景复现和实车清扫](docs/images/updates/2026-12-29-navigation-evidence/desktop.png)
+
+原先藏在技术细节里的[导航评测](index.html#project-benchmark)现在单列四类任务与评分方式。[纠错数据](index.html#project-nav-data)说明如何从漏转生成纠正轨迹，再用动作标签独立回放筛选样本。暂缺对应的公开回放图，撤下了其他实验的图片。
+
+![四类导航任务、纠错数据筛选方法与仿真航点执行](docs/images/updates/2026-12-29-navigation-evidence/benchmark.png)
+
+[科研页](RabbitRobotNav/index.html#results)和[扫地机详情](projects/sweeper/index.html#engineering)改用公开实验、排障案例和逐轮记录，其他项目补上可访问的图集入口。[机械臂](index.html#project-5)保留装配、接线和实机联调，标明上游驱动来源。
+
+本地 Chrome 在 320、390、768 和 1440 像素宽度下检查了中英文及亮暗主题。首页 18 张图片均加载，5 段视频均能播放。核对首页 69 个站内目标、详情页锚点及下载的 46 条实车记录。此次只核对历史实验材料与网页，未重新运行仿真或实车。
+
 ### 2026-12-29 · 统一 AMR 名称
 
 [首页项目卡](index.html#project-lightnav0)、时间线和[仿真详情](RabbitRobot/projects/rabbitnav-lightnav0.html)统一使用 AMR。[实车与车模对照图](RabbitRobot/images/lightnav0/amr-real-to-sim.jpg)和[演示视频](RabbitRobot/videos/rabbitnav-lightnav0-habitat.mp4)的片头、字幕同步更新。[底盘设计](projects/rabbitrobot-amr2.html)按型材框架和平板底盘区分两种结构。
@@ -52,7 +66,7 @@ Chrome 在 1440×900、768×1024、390×844 和 320×844 下验证了中英文�
 
 ### 2026-12-01 - Rabbit-RobotNav 更新开题图文与演示
 
-[Rabbit-RobotNav 项目页](RabbitRobotNav/)依据[飞书论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)更新研究内容。原有导航、样式表、章节顺序、结果表格和折叠区继续使用。页面顶部使用飞书总框架图，正文补充可信历史准入、时序诊断、回锚复核和工程接口。旧素材与记录仍可通过历史证据链接或仓库追溯。
+[Rabbit-RobotNav 项目页](RabbitRobotNav/)依据飞书论文框架更新研究内容。原有导航、样式表、章节顺序、结果表格和折叠区继续使用。页面顶部使用飞书总框架图，正文补充可信历史准入、时序诊断、回锚复核和工程接口。旧素材与记录仍可通过历史证据链接或仓库追溯。
 
 - **关键文件与素材：** `RabbitRobotNav/index.html` 更新文字、配图、视频和实验来源。版本目录 `RabbitRobotNav/assets/2026-12-01/` 收录 7 张飞书原图、3 段完整视频及各自的封面，平台特写取自平台演示 00:11。图示裁去导出画布的空白，视频转为网页使用的 1080p MP4，并保留原有音轨。
 - **实验范围：** 结果表保留原始 RGB 路线的漏检、改用可识别起点后的误报，以及受控转移检查和空间返回的适用范围。正式任务级增益、语义复核和任务续行仍待验证。
@@ -493,7 +507,7 @@ flowchart TB
 
 ### 2026-10-02 - Rabbit-RobotNav 最新实验依据与真机图片 v12
 
-依据[实验台账](https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg)、[论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)和研究仓库 `real-robot-integration` 已推送的 [`b89caa6`](https://github.com/lijinghai/history-aware-mp3d-vln/tree/b89caa6a868852ae62fe0426f35c688242f1bffa)，更新 `/RabbitRobotNav/` 的研究状态与图像。原页侧重静止 Trial 0，容易让读者漏看 9 月 28 日移动实验的身份保持失败；本版将真机图换为 Trial 1R 同一把椅子移动前后的检测帧和选中深度时间曲线。曲线只是定位线索，缺少分裂瞬间的同步帧与三维真值，不能据此断定故障原因。原有 MP3D 案例视频与橙蓝论文式排版保留。
+依据实验台账、论文框架和研究仓库 `real-robot-integration` 已推送的 `b89caa6`，更新 `/RabbitRobotNav/` 的研究状态与图像。原页侧重静止 Trial 0，容易让读者漏看 9 月 28 日移动实验的身份保持失败；本版将真机图换为 Trial 1R 同一把椅子移动前后的检测帧和选中深度时间曲线。曲线只是定位线索，缺少分裂瞬间的同步帧与三维真值，不能据此断定故障原因。原有 MP3D 案例视频与橙蓝论文式排版保留。
 
 | 项目 | 本次修改与实际依据 |
 | --- | --- |
@@ -560,7 +574,7 @@ flowchart LR
 
 | 范围 | 本次实施和可复核证据 |
 | --- | --- |
-| 研究依据 | 核对[论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)、[实验台账](https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg)与研究代码 `real-robot-integration` 的 [`9c0406`](https://github.com/lijinghai/history-aware-mp3d-vln/tree/9c0406add2aec1a26946a22582fe179d2e13e225)；网站只陈述这些材料支持的结论 |
+| 研究依据 | 核对论文框架、实验台账与研究代码 `real-robot-integration` 的 `9c0406`；网站只陈述这些材料支持的结论 |
 | 页面与图片 | `RabbitRobotNav/index.html`、`style.css` 改为白底/浅灰分节、红色强调的英语论文主页；Axton `mermaid-visualizer` 的 `paper-method-v9.mmd` 预渲染为首屏 SVG；正文保留真实 MP3D G1 图和 2026-09-24 WheelTec 静止 Trial 0 两张原图 |
 | 视频 | 从飞书实验记录提取 G1 指令顺序、G2 2.44 m 位姿跳变漏检、G5 空间关系冲突的三段原始案例视频，并转为浏览器可播 H.264 MP4；视频图注标明这是稀疏参考航点回放，不是连续里程计或机器人自动恢复 |
 | 证据边界 | 五场景受控回放中四类偏差检出三类、34 个正常稀疏参考点未触发告警；110 episode 配对 A/B 的 SR 持平且 SPL/nDTW 未提升；真机仅通过当前 mapper 投影契约与静止 Trial 0 的 413/388 帧检查，移动建图和闭环恢复未验证 |
@@ -574,7 +588,7 @@ flowchart LR
 
 ### 2026-09-27 - Rabbit-RobotNav 硕士论文主页精简与品牌配色 v8
 
-依据[论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)、[实验台账](https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg)和研究代码 `real-robot-integration` 的已推送 [`9c0406`](https://github.com/lijinghai/history-aware-mp3d-vln/tree/9c0406add2aec1a26946a22582fe179d2e13e225)，将 `/RabbitRobotNav/` 从九段、21 图的资料型页面收敛为四段、五图的硕士论文项目页。沿用 [TagaVLM 项目页](https://apex-bjut.github.io/Taga-VLM/)的居中题目、摘要、方法、结果和资源层级，采用用户 RabbitRobot 标志中的橙色与深蓝色，不复制参考页的源代码、文字或图片。修改前的长页面把概念图、实验图和真机图连续铺开，且上版红色强调与品牌不符；修改后首屏突出论文题目和一张新的精简方法图，结果区只保留最能说明研究状态的 MP3D 漏检原图与两张 9 月 24 日真机原图。
+依据论文框架、实验台账和研究代码 `real-robot-integration` 的已推送 `9c0406`，将 `/RabbitRobotNav/` 从九段、21 图的资料型页面收敛为四段、五图的硕士论文项目页。沿用 [TagaVLM 项目页](https://apex-bjut.github.io/Taga-VLM/)的居中题目、摘要、方法、结果和资源层级，采用用户 RabbitRobot 标志中的橙色与深蓝色，不复制参考页的源代码、文字或图片。修改前的长页面把概念图、实验图和真机图连续铺开，且上版红色强调与品牌不符；修改后首屏突出论文题目和一张新的精简方法图，结果区只保留最能说明研究状态的 MP3D 漏检原图与两张 9 月 24 日真机原图。
 
 | 项目 | 本次实施与可复核证据 |
 | --- | --- |
@@ -624,7 +638,7 @@ flowchart LR
 
 ### 2026-09-27 - Rabbit-RobotNav 投影契约、静止 Trial 0 与真机图像更新 v6
 
-本次核对[飞书实验台账](https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg) 10.8.6、[论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)及 `real-robot-integration` 已推送源码 [`9c0406`](https://github.com/lijinghai/history-aware-mp3d-vln/tree/9c0406add2aec1a26946a22582fe179d2e13e225)，更新 [`/RabbitRobotNav/`](https://lijinghai.github.io/RabbitRobotNav/)。修改前网站仍显示“Trial 0 不放行、mapper 未复跑”，且没有 9 月 24 日的投影叠加与新检测帧；修改后按时间标明相机 TF、当前 mapper 的 Color `K`＋注册深度投影契约及静止 Trial 0 已通过，同时把 Trial 1–3、运动建图、闭环恢复保留为待验证。论文框架文档中的早期 PRECHECK UNCERTAIN 与更新的实验台账冲突时，以 10.8.6 和源码原始诊断为准。
+本次核对飞书实验台账 10.8.6、论文框架及 `real-robot-integration` 已推送源码 `9c0406`，更新 [`/RabbitRobotNav/`](https://lijinghai.github.io/RabbitRobotNav/)。修改前网站仍显示“Trial 0 不放行、mapper 未复跑”，且没有 9 月 24 日的投影叠加与新检测帧；修改后按时间标明相机 TF、当前 mapper 的 Color `K`＋注册深度投影契约及静止 Trial 0 已通过，同时把 Trial 1–3、运动建图、闭环恢复保留为待验证。论文框架文档中的早期 PRECHECK UNCERTAIN 与更新的实验台账冲突时，以 10.8.6 和源码原始诊断为准。
 
 | 范围 | 本次实施及证据边界 |
 | --- | --- |
@@ -639,11 +653,11 @@ flowchart LR
 
 ![Rabbit-RobotNav 9 月 24 日真实 RGB-D 与静止 Trial 0 的网站渲染](docs/images/updates/2026-09-27-rabbit-robotnav-v6/real-robot.png)
 
-完整页面实测：[桌面](docs/images/updates/2026-09-27-rabbit-robotnav-v6/desktop.png) · [手机](docs/images/updates/2026-09-27-rabbit-robotnav-v6/mobile.png) · [准入图细节](docs/images/updates/2026-09-27-rabbit-robotnav-v6/gate.png)。静止 Trial 0 [原始诊断和两张原图](https://github.com/lijinghai/history-aware-mp3d-vln/tree/9c0406add2aec1a26946a22582fe179d2e13e225/docs/evidence/chassis/wheeltec-mecanum/phase1c3-projection-contract-trial0-2026-09-24)可回溯；没有 RViz 实际渲染截图、多视角 ID 或运动建图通过证据。
+完整页面实测：[桌面](docs/images/updates/2026-09-27-rabbit-robotnav-v6/desktop.png) · [手机](docs/images/updates/2026-09-27-rabbit-robotnav-v6/mobile.png) · [准入图细节](docs/images/updates/2026-09-27-rabbit-robotnav-v6/gate.png)。静止 Trial 0 原始诊断和两张原图可回溯；没有 RViz 实际渲染截图、多视角 ID 或运动建图通过证据。
 
 ### 2026-09-24 - Rabbit-RobotNav 五场景图像与相机 TF 准入更新 v5
 
-对照两份飞书[实验台账](https://fcn2t7zlog3v.feishu.cn/wiki/QkqMw3ElIi5VzUkA0FqcQfuEnHg)、[论文框架](https://fcn2t7zlog3v.feishu.cn/wiki/OuK8w5wBGiOkwhkkAQxcRO1Un5e)，以及 `history-aware-mp3d-vln` 的已推送 `real-robot-integration` 提交 [`14300fa`](https://github.com/lijinghai/history-aware-mp3d-vln/tree/14300fa1f3bd76325f045d64b8b6a1179fc6bfc0)，更新 [`/RabbitRobotNav/`](https://lijinghai.github.io/RabbitRobotNav/) 的证据层级和图片。修改前页面缺少 G3 提前停止原图，也没有 9 月 24 日相机 TF 修复后的真实树；修改后展示五场景受控异常、双父节点检出与定点修复、最新真机 TF 截图，并明确剩余 Depth CameraInfo 风险。保持原有白底、RabbitRobot 橙与深蓝学术项目风格，不改网站其他页面。
+对照两份飞书实验台账、论文框架，以及 `history-aware-mp3d-vln` 的已推送 `real-robot-integration` 提交 `14300fa`，更新 [`/RabbitRobotNav/`](https://lijinghai.github.io/RabbitRobotNav/) 的证据层级和图片。修改前页面缺少 G3 提前停止原图，也没有 9 月 24 日相机 TF 修复后的真实树；修改后展示五场景受控异常、双父节点检出与定点修复、最新真机 TF 截图，并明确剩余 Depth CameraInfo 风险。保持原有白底、RabbitRobot 橙与深蓝学术项目风格，不改网站其他页面。
 
 | 范围 | 实施与证据边界 |
 | --- | --- |
@@ -682,7 +696,7 @@ flowchart LR
 
 ![WheelTec 真机 RGB 在线检测的网页实测](docs/images/updates/2026-09-23-rabbit-robotnav-v4/real-robot-detail.png)
 
-完整桌面和手机长图分别见 [desktop.png](docs/images/updates/2026-09-23-rabbit-robotnav-v4/desktop.png) 与 [mobile.png](docs/images/updates/2026-09-23-rabbit-robotnav-v4/mobile.png)。真机原始证据、指标解释及后续验证门槛见[源码麦轮档案](https://github.com/lijinghai/history-aware-mp3d-vln/blob/77ddcfe/docs/chassis/wheeltec-mecanum.md)。
+完整桌面和手机长图分别见 [desktop.png](docs/images/updates/2026-09-23-rabbit-robotnav-v4/desktop.png) 与 [mobile.png](docs/images/updates/2026-09-23-rabbit-robotnav-v4/mobile.png)。真机原始证据、指标解释及后续验证门槛见源码麦轮档案。
 
 ### 2026-09-23 - Rabbit-RobotNav 静态研究图与橙蓝品牌主题 v3
 

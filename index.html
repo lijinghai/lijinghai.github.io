@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-en="Jinghai Li | Embodied Navigation · Real2Sim · Mobile Robotics">李京海 Jinghai Li | 具身导航研究 · Real2Sim · 移动机器人</title>
-  <meta name="description" content="李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享从三维扫描到仿真评测、自研 AMR 建图与实车导航的实验记录。">
+  <meta name="description" content="李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享 Real2Sim 场景与本体复现、导航评测基准、纠错数据构建和 ROS 2 实车排障记录。">
   <meta name="author" content="Jinghai Li">
   <link rel="canonical" href="https://lijinghai.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="李京海 Jinghai Li | 具身导航研究 · Real2Sim · 移动机器人">
-  <meta property="og:description" content="李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享从三维扫描到仿真评测、自研 AMR 建图与实车导航的实验记录。">
+  <meta property="og:description" content="李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享 Real2Sim 场景与本体复现、导航评测基准、纠错数据构建和 ROS 2 实车排障记录。">
   <meta property="og:url" content="https://lijinghai.github.io/">
   <meta property="og:image" content="https://lijinghai.github.io/RabbitRobot/images/lightnav0/amr-real-to-sim.jpg">
   <meta property="og:image:alt" content="自研 AMR 实车与 Habitat 仿真车模对照">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jinghai Li | Embodied Navigation · Real2Sim · Mobile Robotics">
-  <meta name="twitter:description" content="I study how robots detect and recover from route errors in long-horizon vision-language navigation. Explore my indoor scans, simulation benchmarks and field tests on mobile robots.">
+  <meta name="twitter:description" content="I study error recovery in long-horizon vision-language navigation. Explore my Real2Sim work, navigation benchmark, recovery data and field tests with ROS 2 robots.">
   <meta name="twitter:image" content="https://lijinghai.github.io/RabbitRobot/images/lightnav0/amr-real-to-sim.jpg">
   <meta name="twitter:image:alt" content="My AMR alongside its Habitat simulation model">
   <link rel="icon" type="image/png" href="RabbitRobot/images/rabbitrobot/RabbitRobot_logo_icon.png">
@@ -25,7 +25,7 @@
       "@type": "Person",
       "name": "Jinghai Li",
       "alternateName": ["李京海", "算个文科生吧"],
-      "description": "李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享从三维扫描到仿真评测、自研 AMR 建图与实车导航的实验记录。",
+      "description": "李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享 Real2Sim 场景与本体复现、导航评测基准、纠错数据构建和 ROS 2 实车排障记录。",
       "url": "https://lijinghai.github.io/",
       "image": "https://lijinghai.github.io/images/profile/jinghai-li-portrait-soft.jpg",
       "jobTitle": "Master’s Student in Control Engineering",
@@ -34,6 +34,8 @@
         "Long-Horizon Vision-Language Navigation",
         "Real2Sim",
         "Navigation Benchmarks",
+        "Navigation Error Recovery",
+        "Recovery Trajectory Annotation",
         "Autonomous Mobile Robots",
         "ROS 2 and Nav2",
         "Multi-Sensor Mapping"
@@ -62,33 +64,33 @@
 <section id="intro" class="intro" tabindex="-1"><span class="anchor-alias" id="about"></span><div class="container flex-center column">
 <div class="avatar-container"><img class="avatar" src="images/profile/jinghai-li-portrait-soft.jpg" alt="Jinghai Li portrait" width="140" height="140" loading="eager" decoding="async"><div class="avatar-glow" aria-hidden="true"></div></div>
 <h1 data-en="Hello, I'm Jinghai">你好，我是 Jinghai</h1>
-<p class="subtitle"><span data-en="Embodied Navigation · Real2Sim · Mobile Robotics">具身导航研究 · Real2Sim · 真机实践</span><br><span data-en="Master’s student in Control Engineering · Creator of RabbitRobot">控制工程硕士研究生 · RabbitRobot 创造者</span><br><span data-en="I study how robots detect and recover from wrong turns in long-horizon vision-language navigation (VLN).">我研究长程视觉语言导航（VLN）中的偏航诊断与恢复。</span><br><span data-en="I build mobile robots, benchmark navigation in simulation and test mapping, planning and control on hardware.">我从自研移动机器人（AMR）做起，在仿真中评测导航策略，在实车上调试建图、规划与控制。</span></p>
-<div class="intro-contact-links" aria-label="Social Links"><a class="intro-contact-link" href="https://github.com/lijinghai" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span> GitHub</a><a class="intro-contact-link" href="mailto:lijinghailjh@163.com"><span aria-hidden="true">✉</span> Email</a><a class="intro-contact-link" href="https://space.bilibili.com/1339027047" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▣</span> Bilibili</a><a class="intro-contact-link" href="https://blog.csdn.net/Dorian15" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span> CSDN</a><a class="intro-contact-link" href="RabbitRobot/"><span aria-hidden="true">⚙</span> RabbitRobot</a><a class="intro-contact-link" href="#contact"><span aria-hidden="true">↗</span> <span data-en="Contact">联系我</span></a></div>
+<p class="subtitle"><span data-en="Embodied Navigation · Real2Sim · Mobile Robotics">具身导航研究 · Real2Sim · 真机实践</span><br><span data-en="Master’s student in Control Engineering · Creator of RabbitRobot">控制工程硕士研究生 · RabbitRobot 创造者</span><br><span data-en="I study how robots detect and recover from wrong turns in long-horizon vision-language navigation (VLN).">我研究长程视觉语言导航（VLN）中的偏航诊断与恢复。</span><br><span data-en="I recreate indoor spaces and my AMR in simulation, design navigation benchmarks and build recovery datasets.">我在仿真中复现室内场景和自研 AMR，设计导航评测基准，构建纠错数据。</span><br><span data-en="On real robots, I use sensor and chassis logs to diagnose ROS 2 navigation failures.">在实车上，我用传感器和底盘日志排查 ROS 2 导航故障。</span><br><a class="paper-link" href="#papers" data-en="VLN research">纠错研究</a> · <a class="paper-link" href="#project-real2sim" data-en="Real2Sim">Real2Sim</a> · <a class="paper-link" href="#project-benchmark" data-en="Benchmark">导航评测</a> · <a class="paper-link" href="#project-nav-data" data-en="Recovery data">纠错数据</a> · <a class="paper-link" href="projects/sweeper/#engineering" data-en="Field debugging">实车排障</a></p>
+<div class="intro-contact-links" aria-label="Social Links"><a class="intro-contact-link" href="https://github.com/lijinghai" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span> GitHub @lijinghai</a><a class="intro-contact-link" href="mailto:lijinghailjh@163.com"><span aria-hidden="true">✉</span> Email</a><a class="intro-contact-link" href="https://space.bilibili.com/1339027047" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▣</span> Bilibili</a><a class="intro-contact-link" href="https://blog.csdn.net/Dorian15" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span> CSDN</a><a class="intro-contact-link" href="RabbitRobot/"><span aria-hidden="true">⚙</span> RabbitRobot</a><a class="intro-contact-link" href="#contact"><span aria-hidden="true">↗</span> <span data-en="Contact">联系我</span></a></div>
 </div></section>
 <section id="projects" class="section-padding"><span class="anchor-alias" id="work"></span><div class="container"><h2 data-en="Projects">项目</h2>
-<p class="section-lead" data-en="How can a robot recognize a wrong turn, find its way back and know when to stop?">机器人走错路时，怎样发现偏差、找回路线，并确认自己停对了地方？</p>
+<p class="section-lead" data-en="Has a robot recovered just because it made it back?">走回原位置，就算纠错成功吗？</p>
 <div class="projects-grid">
 <article class="card project-card" id="papers">
 <a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/mp3d-anchor-return.png">
   <img class="project-thumbnail" src="RabbitRobotNav/assets/mp3d-anchor-return.png" alt="MP3D 仿真轨迹第三视角回放，自研 AMR 回到先前经过的门口" data-en-alt="Third-person MP3D replay of my AMR back at a doorway it passed earlier" width="1280" height="720" loading="lazy" decoding="async">
 </a>
 <div class="project-info"><h3 data-en="Rabbit-RobotNav · Long-horizon VLN and error recovery">Rabbit-RobotNav · 长程视觉语言导航与自主纠错</h3>
-<p class="project-description" data-en="In Matterport3D (MP3D), I study how robots can use past views and language instructions to detect a deviation and decide where to return. This third-person replay shows my AMR back at a familiar doorway after its path was blocked.">我在 Matterport3D（MP3D）中研究机器人如何结合沿途画面和语言指令判断偏航、选择回退位置。图中是自研 AMR 的第三视角回放。小车前进受阻后，回到了先前经过的门口。</p>
+<p class="project-description" data-en="I compare what the robot sees with the instruction to detect deviations, then choose a recovery point from earlier views. I check whether the robot returns, recognizes the place and finishes the task. In this MP3D replay, my AMR returned to the doorway and drove on but missed the goal.">我对照沿途画面与指令判断偏航，从历史观测中选择恢复锚点。我分别检查机器人能否回到原位、认出地点、继续任务。图中 AMR 在 MP3D 仿真中回到了门口，继续行驶后却错过了目标。</p>
 <div class="project-tags"><span class="tag">MP3D</span><span class="tag">Long-horizon VLN</span><span class="tag" data-en="Recovery anchors">恢复锚点</span></div>
-<div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-anchor-return.png"><span data-en="Third-person view">第三视角原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#results"><span data-en="Results and failures">实验与失败案例</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-anchor-return.png"><span data-en="Third-person view">第三视角原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#stop-results"><span data-en="Stop tests and failures">停车对照与失败案例</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I replayed the recorded trajectory in the original MP3D scene to check two outcomes separately. Did the robot return to the recovery anchor? Did it then complete the instruction? In this run it resumed moving from the doorway but did not reach the final goal.">我在原场景中回放仿真轨迹，分别检查小车能否回到恢复锚点，以及能否继续完成原指令。这次小车回到门口后继续行驶，最终未到达目标。</p></details>
+<p data-en="In controlled Gazebo tests, I compared early and correct stops to identify false alarms. After a return, I still need to check visual landmarks to tell whether the robot recognized the place.">在 Gazebo 受控实验中，我对比提前停车和正常停车的回放，检查哪些情况下会误触发回退。回到指定位置后，还要用当前画面核对沿途地标，才能判断机器人是否认出了地点。</p></details>
 </div></article>
 <article class="card project-card" id="project-real2sim">
 <a class="project-thumbnail-wrapper" href="images/real2sim/sim-scene-collision.png">
   <img class="project-thumbnail" src="images/real2sim/sim-scene-collision.png" alt="三维扫描重建的 3DGS 场景与桌子周围的碰撞边界" data-en-alt="Indoor 3DGS reconstruction and collision geometry around a table" width="792" height="412" loading="lazy" decoding="async">
 </a>
-<div class="project-info"><h3 data-en="Real2Sim · From indoor scans to navigation benchmarks">Real2Sim · 从扫描到导航评测</h3>
-<p class="project-description" data-en="I scanned indoor spaces, imported the reconstructed 3DGS scenes into Isaac Sim and added collision geometry, RGB-D and LiDAR. I tested obstacle avoidance with Nav2 and designed four closed-loop tasks. I score arrival and the robot’s decision to stop separately.">我用三维扫描仪采集室内环境，将重建的 3DGS 场景导入 Isaac Sim，添加碰撞体，接入 RGB-D 相机和激光雷达，用 Nav2 验证绕障。我设计了四类导航任务，分别评估机器人能否到达目标、能否主动停车。</p>
-<div class="project-tags"><span class="tag">Isaac Sim</span><span class="tag">3DGS</span><span class="tag">Nav2</span><span class="tag" data-en="Benchmark">导航评测</span></div>
-<div class="project-actions"><a class="project-action" href="images/real2sim/sim-rgb-depth.png"><img src="images/real2sim/sim-rgb-depth.png" alt="仿真相机的彩色图与深度图" data-en-alt="Simulated color and depth frames" width="54" height="32" loading="lazy" decoding="async"><span data-en="RGB-D">RGB-D</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="images/real2sim/sim-nav2-route.png"><img src="images/real2sim/sim-nav2-route.png" alt="仿真中绕过长桌到达走廊" data-en-alt="Simulated route around a table into the corridor" width="54" height="29" loading="lazy" decoding="async"><span data-en="Nav2 route">绕障</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><img src="images/real2sim/sim-benchmark-tasks.png" alt="物体导航与行人跟随仿真" data-en-alt="Object navigation and person following in simulation" width="54" height="31" loading="lazy" decoding="async"><span data-en="Tasks">评测任务</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-info"><h3 data-en="Real2Sim · From indoor scans to obstacle avoidance">Real2Sim · 从室内扫描到仿真绕障</h3>
+<p class="project-description" data-en="I scanned an indoor space and imported the reconstructed 3D Gaussian splats into Isaac Sim. I added collision geometry, a simulated RGB-D camera and LiDAR, then used Nav2 to test a route around a table and into the corridor.">我用三维扫描仪采集室内环境，把重建的 3DGS 场景导入 Isaac Sim。我给桌子等障碍物加上碰撞体，接入仿真 RGB-D 相机和激光雷达，用 Nav2 验证机器人能否绕过长桌驶入走廊。</p>
+<div class="project-tags"><span class="tag">Isaac Sim</span><span class="tag">3DGS</span><span class="tag">Nav2</span></div>
+<div class="project-actions"><a class="project-action" href="images/real2sim/sim-rgb-depth.png"><img src="images/real2sim/sim-rgb-depth.png" alt="仿真相机的彩色图与深度图" data-en-alt="Simulated color and depth frames" width="54" height="32" loading="lazy" decoding="async"><span data-en="RGB-D">RGB-D</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="images/real2sim/sim-nav2-route.png"><img src="images/real2sim/sim-nav2-route.png" alt="仿真中绕过长桌到达走廊" data-en-alt="Simulated route around a table into the corridor" width="54" height="29" loading="lazy" decoding="async"><span data-en="Nav2 route">绕障</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-lightnav0"><span data-en="AMR model">AMR 本体复现</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-benchmark"><span data-en="Benchmark">导航评测</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="My benchmark covers vision-language navigation (VLN), PointNav, ObjectNav and person following. It scores runs automatically so I can compare models on the same tasks.">这套闭环评测基准（Benchmark）覆盖指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随。系统自动评分，支持在相同任务下对比不同模型。</p></details>
+<p data-en="The left image shows the reconstruction. The right shows the collision boundary. I checked the camera output and the route separately to see what the robot sensed and how it moved around the obstacle.">图中左侧是扫描重建的场景，右侧是桌子的碰撞边界。相机画面和绕障回放分别用来检查机器人看到了什么、能否绕开障碍物。</p></details>
 </div></article>
 <article class="card project-card" id="project-sweeper">
 <a class="project-thumbnail-wrapper" href="projects/sweeper/">
@@ -96,12 +98,31 @@
     <source src="projects/sweeper/assets/turning-preview.mp4" type="video/mp4">
   </video>
 </a>
-<div class="project-info"><h3 data-en="Sweeper · Coverage planning and field tests">扫地机 · 覆盖路径规划与实车验证</h3>
-<p class="project-description" data-en="I divided a selected area into paths for Nav2 to execute and traced a turning issue to a timing mismatch between laser scans and TF. In 46 small-area trials at one site, the sweeper covered the route and stopped in 39 runs. Seven runs failed.">我把用户框选的区域拆成分段路径，用 ROS 2 和 Nav2 调度实车清扫，并排查转弯时激光扫描与 TF 的时间偏差。在指定场地的 46 次小范围实车测试中，39 次完成遍历并确认停车，7 次失败。</p>
+<div class="project-info"><h3 data-en="Sweeper · Coverage planning and field debugging">扫地机 · 自主清扫与真机排障</h3>
+<p class="project-description" data-en="I rewired the sweeper, integrated its chassis and sensors, and split a selected area into paths for Nav2. In 46 small-area trials at one site, it covered the route and stopped 39 times. The chassis lost its ready state once and the robot made no progress in six runs.">我独立完成扫地机改线、底盘与传感器接入，把框选的区域拆成路径，交给 Nav2 分段执行。指定场地的 46 次小范围实测中，39 次走完路径并确认停车，1 次底盘丢失就绪状态，6 次路径无进展。</p>
+<p class="project-description" data-en="In a separate service test, I traced slow status queries to a long task validation callback. After I split the callbacks, both query types passed 10 of 10 checks each in 1.8–17.9 ms.">另一次排障中，我发现耗时的任务校验阻塞了状态查询。拆分回调后，两类查询各通过 10 次复测，耗时 1.8–17.9 毫秒。</p>
 <div class="project-tags"><span class="tag">ROS 2 · Nav2</span><span class="tag" data-en="Field tests">实车测试</span></div>
 <div class="project-actions"><a class="project-action" href="projects/sweeper/#demos"><span data-en="Field videos">三段实车视频</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="projects/sweeper/#validation"><span data-en="Trial log">逐次测试记录</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="projects/sweeper/#engineering"><span data-en="Debugging">排障过程</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I projected each scan at its acquisition time and compared the map, pose and chassis feedback during turns and stops. A pass required traversing the route and confirming a stop. Cleaning efficiency and performance at other sites need separate tests.">我按扫描时间投影激光数据，对照地图、定位和底盘反馈检查转弯与停车。记录里的通过条件是完成路径并确认停车，清洁效率和其他场地的表现需另行评估。</p></details>
+<p data-en="When walls appeared to move during turns, I looked up TF at each scan timestamp and checked localization and chassis feedback to distinguish display lag from pose drift.">转弯时，画面里的墙一度跟着车移动。我按激光采集时刻查询 TF，再对照定位与底盘反馈，区分点云显示延迟和实际定位漂移。</p></details>
+</div></article>
+<article class="card project-card" id="project-benchmark">
+<a class="project-thumbnail-wrapper" href="images/real2sim/sim-benchmark-tasks.png">
+  <img class="project-thumbnail" src="images/real2sim/sim-benchmark-tasks.png" alt="物体导航和行人跟随的仿真画面" data-en-alt="Object navigation and person following in simulation" width="576" height="326" loading="lazy" decoding="async">
+</a>
+<div class="project-info"><h3 data-en="Embodied navigation benchmark">具身导航评测 · Benchmark</h3>
+<p class="project-description" data-en="I designed four tasks covering vision-language navigation (VLN), PointNav, ObjectNav and person following. I use automatic scoring in closed-loop simulation to compare models on the same tasks. When a task requires a stop, I score reaching the goal and choosing to stop separately.">我设计了指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随四类任务。通过闭环仿真自动评分，我能在相同任务下比较不同模型。对要求停车的任务，我把到达目标和主动停车分开评估。</p>
+<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="View task examples">查看任务画面</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div>
+<details class="project-details"><summary data-en="Technical details">技术细节</summary>
+<p data-en="A robot can enter the goal region and keep moving. Recording those outcomes separately helps distinguish route-finding errors from a missed stop.">例如，机器人到达目标附近后继续前进。它曾进入目标范围，却没有在范围内主动停车。分开记录这两个结果，能看出问题出在找路还是停车决策。</p></details>
+</div></article>
+<article class="card project-card project-card--text-only" id="project-nav-data">
+<div class="project-info"><h3 data-en="Navigation data · Recovery trajectories and action labels">纠错数据 · 轨迹与动作标注</h3>
+<p class="project-description" data-en="I keep a normal run for comparison, simulate a missed turn and plan a route back. I label speeds, durations and stops. After resetting the simulator, I replay only the labeled actions. I keep a sample if the robot retraces the correction and comes to a stop.">我保留正常路线作对照，在仿真路口让机器人错过转弯，再用规划器生成纠正轨迹，标注速度、时长和停车动作。复位后，我只用动作标签回放，剔除无法复现纠正过程或未能停稳的样本。</p>
+<div class="project-tags"><span class="tag" data-en="Trajectory replay">轨迹回放</span><span class="tag" data-en="Action labels">动作标注</span></div>
+<details class="project-details"><summary data-en="Technical details">技术细节</summary>
+<p data-en="I reset the robot to the point of deviation and check whether the labeled actions bring it back to the route. The links below show a separate experiment with reordered instructions.">回放时，我把机器人放回偏航处，检查它能否按标注的动作回到原路线。下面的链接展示另一组指令顺序扰动实验，供对照偏航现象。</p>
+<div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/g1-global-trajectory-h264.mp4"><span data-en="Instruction replay">指令扰动回放</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#demo"><span data-en="Other cases">其他偏航案例</span> <span aria-hidden="true">↗</span></a></div></details>
 </div></article>
 <article class="card project-card" id="project-lightnav0">
 <a class="project-thumbnail-wrapper" href="RabbitRobot/projects/rabbitnav-lightnav0.html">
@@ -111,22 +132,12 @@
   </picture>
 </a>
 <div class="project-info"><h3 data-en="AMR · From a physical robot to simulated waypoints">自研 AMR · 实车复现与仿真航点执行</h3>
-<p class="project-description" data-en="I recreated the chassis, camera and front and rear LiDAR of my AMR in Habitat and connected LightNav-0 waypoints to the simulator. With local prompts and a preset stop, the model traveled 31.62 m in one run and stopped by the red pool table.">我在 Habitat 中按实车布局复现底盘、相机和前后雷达，将 LightNav-0 预测的航点交给仿真控制器。在一次有局部提示和预设停点的演示中，车模行驶 31.62 米，停在红色台球桌旁。</p>
+<p class="project-description" data-en="I reproduced the chassis, camera and front and rear LiDAR of my AMR in Habitat. In a separate Gazebo test, I checked sensor placement and compared controller outputs on hardware and in simulation for the same commands.">我按实车布局在 Habitat 中复现 AMR 的底盘、相机和前后雷达。在另一个 Gazebo 实验中，我核对传感器安装位置，比较相同指令下实车与仿真控制器的输出。</p>
+<p class="project-description" data-en="The animation shows one Habitat run. With local cues and a preset stop, the simulated AMR followed LightNav-0 waypoints for 31.62 m.">动图记录的是一次 Habitat 航点执行。仿真控制器跟随 LightNav-0 预测的航点，在局部提示和预设停点下行驶了 31.62 米。</p>
 <div class="project-tags"><span class="tag">Habitat · Matterport3D</span><span class="tag">LightNav-0</span><span class="tag">Real2Sim</span></div>
-<div class="project-actions"><a class="project-action" href="RabbitRobot/projects/rabbitnav-lightnav0.html"><span data-en="Simulation">仿真详情</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><span data-en="Robot vs. model">实车与车模</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-actions"><a class="project-action" href="RabbitRobot/projects/rabbitnav-lightnav0.html"><span data-en="Simulation">仿真详情</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><img src="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg" width="54" height="30" alt="" loading="lazy" decoding="async"><span data-en="AMR vs. Habitat">实车与 Habitat 车模</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="The controller adjusted waypoints to stay in traversable space. This Habitat run tested waypoint execution only. It did not test error recovery or physical driving.">仿真控制器在可通行区域内调整航点。这段 Habitat 回放展示的是航点执行，未测试自主纠错或实车行驶。</p><p data-en="In a separate Gazebo check, I verified sensor placement and compared simulated and physical controller outputs for identical commands. The image below pairs the real AMR with its Habitat model.">我另外在 Gazebo 中核对传感器安装位置，对比实车与仿真控制器在相同指令下的输出。下图展示的是实车与 Habitat 车模。</p><a href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><img src="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg" alt="自研 AMR 实车与 Habitat 车模对照" data-en-alt="AMR and its Habitat counterpart" width="1600" height="900" loading="lazy" decoding="async"></a></details>
-</div></article>
-<article class="card project-card" id="project-nav-data">
-<a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/g1-global-trajectory-h264.mp4">
-  <img class="project-thumbnail" src="RabbitRobotNav/assets/g1-instruction-order.png" alt="MP3D 指令顺序扰动回放与重规划触发点" data-en-alt="MP3D replay showing an instruction-order disturbance and a replanning trigger" width="1920" height="1080" loading="lazy" decoding="async">
-</a>
-<div class="project-info"><h3 data-en="Navigation data · Recovery trajectories and action labels">具身导航数据 · 纠正轨迹与动作标注</h3>
-<p class="project-description" data-en="I introduce missed turns in simulation, generate paths back to the route and label speed, duration and stop actions. I replay those actions to screen samples. The preview shows where reordered instructions triggered replanning in a separate test.">我在仿真中让机器人错过转弯，生成纠正轨迹，标注速度、时长和停车动作，再用动作标签回放筛选样本。配图记录了另一组实验中指令顺序打乱后触发重规划的位置。</p>
-<div class="project-tags"><span class="tag" data-en="Trajectory replay">轨迹回放</span><span class="tag" data-en="Action labels">动作标注</span></div>
-<div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/g1-global-trajectory-h264.mp4"><span data-en="Instruction replay">指令扰动回放</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#demo"><span data-en="Other cases">其他偏航案例</span> <span aria-hidden="true">↗</span></a></div>
-<details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I keep samples where replaying the action labels alone reproduces the correction. For instruction disturbances, I use camera frames and trajectories to check how soon the robot detects a deviation.">我只保留能靠动作标签复现纠正过程的样本。检查指令扰动时，我对照相机画面和行驶轨迹，判断偏航诊断是否及时。</p></details>
+<p data-en="The controller adjusted waypoints to stay in traversable space. This Habitat run tested waypoint execution only. It did not test error recovery or physical driving.">仿真控制器在可通行区域内调整航点。这段 Habitat 回放展示的是航点执行，未测试自主纠错或实车行驶。</p><a href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><img src="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg" alt="自研 AMR 实车与 Habitat 车模对照" data-en-alt="AMR and its Habitat counterpart" width="1600" height="900" loading="lazy" decoding="async"></a></details>
 </div></article>
 <article class="card project-card" id="project-4">
 <a class="project-thumbnail-wrapper" href="RabbitRobot/projects/rabbitrobot-amr2.html">
@@ -158,8 +169,9 @@
             <source src="RabbitRobot/videos/robotdog_vln_demo_hd.mp4" type="video/mp4">
           </video>
         </a>
-<div class="project-info"><h3 data-en="Go2X · Live sensor input and shadow inference">Go2X · 具身模型部署与影子推理</h3>
+<div class="project-info"><h3 data-en="Model deployment · Shadow inference and simulation">具身模型部署 · 真机影子推理与仿真执行</h3>
 <p class="project-description" data-en="I synchronized RGB-D frames and odometry from a Go2X with MiniCPM-RobotTrack on a server. It ran 140 inferences in an 18-second test. The footage shows the platform walking independently of the model, which sent no motion commands.">我将 Go2X 的 RGB-D 图像和里程计同步到服务器，接入 MiniCPM-RobotTrack。一次 18 秒的测试完成了 140 次影子推理。视频是平台行走实拍，模型没有下发运动指令。</p>
+<p class="project-description" data-en="In separate deployment tests, I passed predicted waypoints to Nav2 in simulation and used camera replays to investigate GPU memory exhaustion during inference.">在另外的部署测试中，我在仿真里把模型预测的航点交给 Nav2 执行，并用相机回放排查推理时的显存溢出。</p>
 <div class="project-tags"><span class="tag">ROS 2</span><span class="tag">MiniCPM-RobotTrack</span><span class="tag" data-en="Shadow inference">影子推理</span></div>
 <div class="project-actions"><a class="project-action" href="RabbitRobot/projects/rabbitrobot-robotdog-vln.html"><span data-en="Integration">系统接入</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobot/projects/rabbitrobot-robotdog-vln.html#status"><span data-en="Test record">测试记录</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
@@ -188,7 +200,7 @@
 <div class="project-tags"><span class="tag">ROS 2 · Nav2</span><span class="tag">Three.js</span><span class="tag">WebSocket</span></div>
 <div class="project-actions"><a class="project-action" href="RabbitRobot/projects/rabbitrobot-ros2-web.html"><span data-en="ROS 2 Web details">ROS 2 Web 详情</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="https://github.com/lijinghai/ljh_robot_ros2_web" target="_blank" rel="noopener noreferrer"><span data-en="Project repository on GitHub">GitHub 项目仓库</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I use rosbridge to inspect transforms and chassis feedback. I also tested model waypoints with Nav2 in simulation and used camera replays to investigate GPU memory exhaustion during inference.">我通过 rosbridge 接入 ROS 2 话题，核对坐标变换与底盘反馈。我还在仿真中把模型预测的航点交给 Nav2 验证路径执行，并用相机回放排查推理时的显存溢出。</p></details>
+<p data-en="I use rosbridge to inspect transforms and chassis feedback.">我通过 rosbridge 接入 ROS 2 话题，核对坐标变换与底盘反馈。</p></details>
 </div></article>
 <article class="card project-card" id="project-1">
 <a class="project-thumbnail-wrapper" href="RabbitRobot/projects/rabbitrobot-ego-umi.html">
@@ -221,11 +233,11 @@
           <img class="project-thumbnail" src="RabbitRobot/images/rabbitrobot/edulite_a3_lerobot_vla_demo.gif" width="640" height="360" alt="EDULITE A3 机械臂装配和联调实录" data-en-alt="EDULITE A3 hardware and control tests" loading="lazy" decoding="async">
         </a>
 <div class="project-info"><h3 data-en="EDULITE A3 · Arm assembly and motion planning">EDULITE A3 · 机械臂装配与运动规划</h3>
-<p class="project-description" data-en="I assembled and wired the arm, integrated CAN, checked joint directions and limits against feedback and inspected planned motions in MoveIt 2 and RViz.">我完成机械臂装配、接线与 CAN 联调，用关节反馈检查方向和限位，在 MoveIt 2 与 RViz 中查看规划轨迹。</p>
+<p class="project-description" data-en="I assembled and wired the arm, connected it over CAN using RobStride drivers, checked joint directions and limits against feedback and inspected planned motions in MoveIt 2 and RViz.">我装配机械臂并接线，基于 RobStride 驱动完成 CAN 联调，用关节反馈检查方向和限位，在 MoveIt 2 与 RViz 中查看规划轨迹。</p>
 <div class="project-tags"><span class="tag">CAN</span><span class="tag">ROS 2 Control</span><span class="tag">MoveIt 2</span></div>
 <div class="project-actions"><a class="project-action" href="RabbitRobot/projects/rabbitrobot-edulite-a3-vla.html"><span data-en="Arm integration records">机械臂联调记录</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="https://github.com/RobStride/EDULITE_A3" target="_blank" rel="noopener noreferrer"><span data-en="EDULITE_A3 upstream">EDULITE_A3 上游仓库</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I connected the physical arm through upstream drivers and checked planned trajectories against joint states. Vision-language-action integration is ongoing.">我基于上游驱动接入实臂，核对规划轨迹与关节状态。视觉语言动作策略仍在调试。</p></details>
+<p data-en="I used the RobStride Python SDK to read each motor’s position over SocketCAN, then compared the six arm joints and gripper with the motion shown in RViz.">我用 RobStride 的 Python SDK 通过 SocketCAN 逐个读取电机位置，再对照 RViz 中的轨迹检查六个关节和夹爪的响应。</p></details>
 </div></article>
 <article class="card project-card" id="project-6">
 <a class="project-thumbnail-wrapper" href="RabbitRobot/projects/rabbitrobot-vln.html">
@@ -250,11 +262,11 @@
 <div class="documents-grid"><article class="card project-card project-card--text-only" id="research"><div class="project-info">
 <h3 data-en="Investigating navigation failures">从异常现象找原因</h3>
 <div class="focus-grid">
-<p class="focus-card"><b data-en="Why backtrack after a valid stop?">停对了，为什么还要回退？</b><span><span data-en="I compare early and correct stops to see which observations trigger false alarms.">我把提前停车与正常停车的回放放在一起看，找出哪些观测让系统误判偏航。</span><br><a href="RabbitRobotNav/#results"><span data-en="Recovery experiments">纠错对照实验</span> ↗</a></span></p>
+<p class="focus-card"><b data-en="Why did a correct stop trigger an alert?">停对了，为什么也会报警？</b><span><span data-en="In Gazebo, all three early stops triggered a return. All three correct stops also raised false alarms, but the test protocol blocked those returns.">Gazebo 对照中，3 次提前停车都触发了回退。3 次正常停车也被误报，实验规则拦下了回退。</span><br><a href="RabbitRobotNav/#results"><span data-en="Recovery experiments">纠错对照实验</span> ↗</a></span></p>
 <p class="focus-card"><b data-en="Why do walls shift in a turn?">转弯时，墙为什么会移动？</b><span><span data-en="I look up transforms at scan time and compare wall points before and after a turn to isolate timing errors.">我按激光扫描时刻查找坐标变换，再对比转弯前后的墙面点云，排查时间偏差。</span><br><a href="projects/sweeper/#engineering"><span data-en="Sweeper debugging">扫地机排障记录</span> ↗</a></span></p>
 <p class="focus-card"><b data-en="Can the robot follow the plan?">规划的路径能走通吗？</b><span><span data-en="I check the path against the grid, replay it with a simulated follower and log real coverage and stopping trials separately.">我先在栅格地图中检查路径边界，再用模拟跟随器回放，最后单独记录实车遍历和停车结果。</span><br><a href="RabbitRobot/projects/rabbitrobot-coverage.html"><span data-en="Coverage planning">覆盖规划记录</span> ↗</a></span></p>
 </div></div></article></div></div></section>
-<section id="timeline" class="section-padding"><div class="container"><h2 data-en="Timeline">时间线</h2><div class="timeline-container"><article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12">2026.12</time></div><h3><a href="#project-real2sim"><span data-en="Indoor scans and navigation benchmarks">室内扫描与导航评测</span></a></h3><p data-en="Brought scanned rooms into Isaac Sim and scored goal arrival and stopping separately.">将扫描重建的室内场景接入 Isaac Sim，分别评估目标到达与主动停车。</p></article>
+<section id="timeline" class="section-padding"><div class="container"><h2 data-en="Timeline">时间线</h2><div class="timeline-container"><article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12">2026.12</time></div><h3><a href="#project-real2sim"><span data-en="Indoor scans and navigation benchmarks">室内扫描与导航评测</span></a></h3><p data-en="Imported reconstructed rooms into Isaac Sim and designed four benchmark tasks for comparing navigation models.">将扫描重建的室内场景接入 Isaac Sim，设计四类评测任务，比较不同模型的表现。</p></article>
 <article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12-08">2026.12.08</time></div><h3><a href="RabbitRobot/projects/rabbitnav-lightnav0.html"><span data-en="AMR × LightNav-0">AMR × LightNav-0</span></a></h3><p data-en="Recorded one Habitat run with local cues and a preset stop.">在 Habitat 中回放带局部提示和预设停点的单次导航。</p></article>
 <article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12-01">2026.12.01</time></div><h3><a href="RabbitRobotNav/"><span data-en="Rabbit-RobotNav · Navigation recovery">Rabbit-RobotNav · 偏航诊断与恢复</span></a></h3><p data-en="Documented recovery anchors, observation history and false alarms.">整理历史观测、恢复锚点与误触发案例。</p></article>
 <article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-11">2026.11</time></div><h3><a href="projects/sweeper/#validation"><span data-en="Sweeper field trials">扫地机实车验证</span></a></h3><p data-en="Logged coverage, stopping and failures in a designated test area.">逐次记录指定区域内的路径遍历、停车和失败原因。</p></article>
