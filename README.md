@@ -4,6 +4,18 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ## 最近更新
 
+### 2026-12-29 · MP3D 纠错轨迹与配对评测
+
+[纠错数据卡片](index.html#project-nav-data)从文字说明改为图文对照。每组图都由仿真位姿记录和同次运行的相机画面整理而成，依次展示已知目标的参考执行、偏航后直接续行和受控回退。按完成的阶段数比较，[A 漏看餐桌](RabbitRobotNav/assets/mp3d-recovery-a.png)和 [B 偏离目标区](RabbitRobotNav/assets/mp3d-recovery-b.png)从 1/4 到 3/4，[C 提前折返](RabbitRobotNav/assets/mp3d-recovery-c.png)两次都是 3/4。三组均未验证自主完成全程。动作标签回放来自另一组实验。
+
+[导航评测](index.html#project-benchmark)和[研究页](RabbitRobotNav/index.html#results)新增一组独立的 MP3D 对照结果。在相同的 110 个回合中，开关纠错门控时 CMA 的成功率均为 24.55%。这组数据只对应 MP3D。另在[扫地机卡片](index.html#project-sweeper)补充状态查询阻塞的定位与复测，单独列出服务响应和实车清扫结果。
+
+![首页评测对照与三组纠错轨迹入口](docs/images/updates/2026-12-29-navigation-comparison/benchmark.png)
+
+本地 Chrome 验证了 320、390、768 和 1440 像素宽度下的中英文、亮暗主题及项目详情交互。首页 19 张图片加载、5 段视频播放，73 个站内目标通过检查。核对了历史记录和网页展示，未重新运行仿真或实车。
+
+![手机端纠错数据卡片](docs/images/updates/2026-12-29-navigation-comparison/mobile-recovery.png)
+
 ### 2026-12-29 · 从偏航诊断到导航评测与真机排障
 
 [首页](index.html#papers)用 MP3D 第三视角回放说明回到原位、认出地点和接续任务的区别。[室内场景复现](index.html#project-real2sim)展示三维扫描到 Isaac Sim 绕障的过程，[自研 AMR](index.html#project-lightnav0)单独说明 Habitat 车模和 Gazebo 控制输出对照。[扫地机](projects/sweeper/index.html#validation)把指定场地的 39 次通过和 7 次失败与另一次查询阻塞排查分开记录。

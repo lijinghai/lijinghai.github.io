@@ -79,7 +79,7 @@
 <div class="project-tags"><span class="tag">MP3D</span><span class="tag">Long-horizon VLN</span><span class="tag" data-en="Recovery anchors">恢复锚点</span></div>
 <div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-anchor-return.png"><span data-en="Third-person view">第三视角原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#stop-results"><span data-en="Stop tests and failures">停车对照与失败案例</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="In controlled Gazebo tests, I compared early and correct stops to identify false alarms. After a return, I still need to check visual landmarks to tell whether the robot recognized the place.">在 Gazebo 受控实验中，我对比提前停车和正常停车的回放，检查哪些情况下会误触发回退。回到指定位置后，还要用当前画面核对沿途地标，才能判断机器人是否认出了地点。</p></details>
+<p data-en="I compare the robot’s position and heading with the recorded pose, match landmarks in a fresh camera view against earlier images, then check whether the robot follows the next part of the instruction. The controlled Gazebo test confirmed only the return to the recorded location.">我先比对当前位置、朝向与锚点记录的位姿，再用返回后拍到的画面核对历史地标，最后检查机器人能否按原指令进入下一阶段。Gazebo 受控实验只验证了机器人能回到指定位置。</p></details>
 </div></article>
 <article class="card project-card" id="project-real2sim">
 <a class="project-thumbnail-wrapper" href="images/real2sim/sim-scene-collision.png">
@@ -100,7 +100,7 @@
 </a>
 <div class="project-info"><h3 data-en="Sweeper · Coverage planning and field debugging">扫地机 · 自主清扫与真机排障</h3>
 <p class="project-description" data-en="I rewired the sweeper, integrated its chassis and sensors, and split a selected area into paths for Nav2. In 46 small-area trials at one site, it covered the route and stopped 39 times. The chassis lost its ready state once and the robot made no progress in six runs.">我独立完成扫地机改线、底盘与传感器接入，把框选的区域拆成路径，交给 Nav2 分段执行。指定场地的 46 次小范围实测中，39 次走完路径并确认停车，1 次底盘丢失就绪状态，6 次路径无进展。</p>
-<p class="project-description" data-en="In a separate service test, I traced slow status queries to a long task validation callback. After I split the callbacks, both query types passed 10 of 10 checks each in 1.8–17.9 ms.">另一次排障中，我发现耗时的任务校验阻塞了状态查询。拆分回调后，两类查询各通过 10 次复测，耗时 1.8–17.9 毫秒。</p>
+<p class="project-description" data-en="In a separate service test, I traced 7–12 second delays in status queries to a blocking task validation callback. I moved status queries to a separate callback group and served cached snapshots. Both query types passed 10/10 retests, with response times of 1.8–17.9 ms.">另一次服务排障中，我发现任务校验阻塞了状态查询，部分请求要等 7–12 秒。我把状态查询移到独立的回调组，改为读取缓存快照。复测时，两类查询各通过 10/10 次，响应耗时 1.8–17.9 毫秒。</p>
 <div class="project-tags"><span class="tag">ROS 2 · Nav2</span><span class="tag" data-en="Field tests">实车测试</span></div>
 <div class="project-actions"><a class="project-action" href="projects/sweeper/#demos"><span data-en="Field videos">三段实车视频</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="projects/sweeper/#validation"><span data-en="Trial log">逐次测试记录</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="projects/sweeper/#engineering"><span data-en="Debugging">排障过程</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
@@ -112,16 +112,31 @@
 </a>
 <div class="project-info"><h3 data-en="Embodied navigation benchmark">具身导航评测 · Benchmark</h3>
 <p class="project-description" data-en="I designed four tasks covering vision-language navigation (VLN), PointNav, ObjectNav and person following. I use automatic scoring in closed-loop simulation to compare models on the same tasks. When a task requires a stop, I score reaching the goal and choosing to stop separately.">我设计了指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随四类任务。通过闭环仿真自动评分，我能在相同任务下比较不同模型。对要求停车的任务，我把到达目标和主动停车分开评估。</p>
-<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="View task examples">查看任务画面</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div>
+<table style="width:100%;border-collapse:collapse;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums;margin-bottom:16px">
+  <caption style="text-align:left;margin-bottom:6px" data-en="In a separate MP3D study, I ran the same CMA policy twice on each of 110 episodes across 11 unseen scenes. I switched only the correction gate. Success held steady and both other scores fell slightly.">独立于上述四类任务，我在 MP3D 的 11 个未见场景中对同一组 110 个回合做配对实验。固定 CMA 策略，只切换纠错门控。成功率持平，另两项略降。</caption>
+  <thead style="border-block:1px solid var(--border)"><tr><th scope="col" data-en="Metric">指标</th><th scope="col" data-en="Gate off">关闭门控</th><th scope="col" data-en="Gate on">开启门控</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">SR</th><td>24.55%</td><td>24.55%</td></tr>
+    <tr><th scope="row">SPL</th><td>0.2201</td><td>0.2185</td></tr>
+    <tr><th scope="row">nDTW</th><td>0.4730</td><td>0.4709</td></tr>
+  </tbody>
+</table>
+<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="View task examples">查看任务画面</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-110-episode-ab.png"><span data-en="MP3D comparison chart">MP3D 对照原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="A robot can enter the goal region and keep moving. Recording those outcomes separately helps distinguish route-finding errors from a missed stop.">例如，机器人到达目标附近后继续前进。它曾进入目标范围，却没有在范围内主动停车。分开记录这两个结果，能看出问题出在找路还是停车决策。</p></details>
+<p data-en="A robot can enter the goal region and keep moving. Recording arrival and stopping separately helps distinguish route errors from missed stops.">机器人可能进入目标范围后继续行驶。分开记录到达与停车，有助于区分找路和停车决策的问题。</p>
+<p data-en="In the MP3D study, confidence in instruction progress determined when to trigger a correction. SR measures success rate, SPL weights success by path efficiency, and nDTW measures how closely the robot follows the reference route.">在 MP3D 对照中，门控根据指令进度的置信度决定是否触发纠错。SR 是任务成功率，SPL 按路径效率对成功率加权，nDTW 衡量实际轨迹与参考路线的相似度。</p></details>
 </div></article>
-<article class="card project-card project-card--text-only" id="project-nav-data">
-<div class="project-info"><h3 data-en="Navigation data · Recovery trajectories and action labels">纠错数据 · 轨迹与动作标注</h3>
-<p class="project-description" data-en="I keep a normal run for comparison, simulate a missed turn and plan a route back. I label speeds, durations and stops. After resetting the simulator, I replay only the labeled actions. I keep a sample if the robot retraces the correction and comes to a stop.">我保留正常路线作对照，在仿真路口让机器人错过转弯，再用规划器生成纠正轨迹，标注速度、时长和停车动作。复位后，我只用动作标签回放，剔除无法复现纠正过程或未能停稳的样本。</p>
-<div class="project-tags"><span class="tag" data-en="Trajectory replay">轨迹回放</span><span class="tag" data-en="Action labels">动作标注</span></div>
+<article class="card project-card" id="project-nav-data">
+<a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/mp3d-recovery-a.png">
+  <img class="project-thumbnail" src="RabbitRobotNav/assets/mp3d-recovery-a.png" alt="MP3D 案例 A，漏看餐桌。已知目标的参考执行完成 4/4 阶段，偏航后直接续行完成 1/4，受控回退后完成 3/4。" data-en-alt="MP3D case A, missed table. The run with known goals completed 4 of 4 stages, continuing after deviation completed 1, and a controlled return completed 3." width="1890" height="1227" loading="lazy" decoding="async">
+</a>
+<div class="project-info"><h3 data-en="Recovery data · MP3D trajectories and action labels">纠错数据 · MP3D 轨迹与动作标注</h3>
+<p class="project-description" data-en="I compared three runs of each MP3D task. In case A, the robot missed the dining table. It completed one of four stages when it kept going and three after a controlled return. It still missed the final stop by the bed.">我在 MP3D 中对比同一任务的三条执行轨迹。以 A 组为例，小车漏看餐桌后直接续行，只完成了 4 个阶段中的 1 个。受控回退后完成了 3 个，最后仍没回到床边。</p>
+<p class="project-description" data-en="In a separate simulation, I made the robot miss a turn and planned a route back. I replayed speed, duration and stop labels independently, discarding samples that failed to reproduce the route or stop.">在另一组仿真实验中，我让小车错过转弯，用规划器生成纠正轨迹，再单独回放速度、时长和停车标签，剔除无法复现轨迹或未停稳的样本。</p>
+<div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/mp3d-recovery-a.png"><span data-en="A · Missed table">A · 漏看餐桌</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-recovery-b.png"><span data-en="B · Left the target area">B · 偏离目标区</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-recovery-c.png"><span data-en="C · Early turn">C · 提前折返</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I reset the robot to the point of deviation and check whether the labeled actions bring it back to the route. The links below show a separate experiment with reordered instructions.">回放时，我把机器人放回偏航处，检查它能否按标注的动作回到原路线。下面的链接展示另一组指令顺序扰动实验，供对照偏航现象。</p>
+<p data-en="I plotted recorded poses and paired them with camera frames from the same runs. All three tasks share one MP3D scene. The reference run had access to the stage goals. The other two runs diverged at the same point, with a return triggered in one of them.">我根据仿真位姿记录绘制轨迹，配上各次运行的相机画面。三组任务来自同一个 MP3D 场景。绿色轨迹是已知阶段目标时的实际执行记录，另外两条轨迹从同一偏航点分开，其中一条由实验触发回退。</p>
+<p data-en="In A and B, continuing and returning completed 1/4 and 3/4 stages respectively. In C, both completed 3/4. None of the controlled returns finished the task. The links below show a separate experiment with reordered instructions.">A、B 两组直接续行与受控回退分别完成 1/4 和 3/4，C 组两种走法均完成 3/4。三次回退都未完成全程。下方链接展示的是另一组指令顺序扰动实验。</p>
 <div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/g1-global-trajectory-h264.mp4"><span data-en="Instruction replay">指令扰动回放</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#demo"><span data-en="Other cases">其他偏航案例</span> <span aria-hidden="true">↗</span></a></div></details>
 </div></article>
 <article class="card project-card" id="project-lightnav0">

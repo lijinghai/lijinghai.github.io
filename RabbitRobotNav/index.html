@@ -101,10 +101,10 @@
           <tr><td>Aligned action windows</td><td>3/3 abnormal windows detected; 0/3 normal windows alerted</td><td>Six controlled windows; evidence for the transition check only</td></tr>
           <tr><td>Frozen anchor archive</td><td>0/177 candidates annotated by a human</td><td>Anchor-selection accuracy has yet to be measured</td></tr>
           <tr><td>Thesis draft recheck · R68</td><td>1 detection match in 10 scorable instance frames; zero scorable same-class cross-view pairs</td><td>No eligible task-level runs or measured gains</td></tr>
-          <tr><td>Earlier paired CMA navigation A/B · 110 episodes</td><td>Success rate tied; SPL and nDTW did not improve</td><td>No demonstrated navigation gain on this earlier benchmark</td></tr>
+          <tr><td><a href="assets/mp3d-110-episode-ab.png">MP3D · Paired CMA comparison</a><br>110 episodes across 11 unseen scenes</td><td>Correction gate off → on<br>SR 24.55% → 24.55%<br>SPL 0.2201 → 0.2185<br>nDTW 0.4730 → 0.4709</td><td>I used the same CMA policy and episodes in both runs. Enabling the progress-confidence gate left success unchanged and slightly reduced the other two scores.</td></tr>
         </tbody>
       </table></div>
-      <p class="table-note">SPL: success weighted by path length · nDTW: normalized dynamic time warping.</p>
+      <p class="table-note">This earlier MP3D study was separate from the four-task navigation benchmark. SR measures success rate. SPL weights success by path efficiency. nDTW (normalized dynamic time warping) measures similarity to the reference route.</p>
       <details class="supplement" id="qualitative">
         <summary>Engineering diagrams &amp; earlier evidence</summary>
         <p>The project uses separate memory, diagnosis and recovery, and execution layers. The interface design connects Gazebo, archived replay, and the physical robot to the same research pipeline.</p>
