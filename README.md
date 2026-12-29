@@ -4,6 +4,18 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ## 最近更新
 
+### 2026-12-29 · 策略 B 离目标更近，为什么仍然失败？
+
+`index.html` 的[评测卡片](index.html#project-benchmark)现在直接在表格上方解释判定。图中的指令要求主动停车，B 虽然离目标更近，但用尽步数也没发出 STOP。[纠错数据卡片](index.html#project-nav-data)把逐帧核对位置、航向与停车请求的过程移到正文，说明为何将异常样本留待复核。
+
+![桌面端的单题评分规则与结果](docs/images/updates/2026-12-29-replay-mobile/benchmark.png)
+
+原图在窄屏上缩小后，图例很难看清。`homepage.css` 调整了回放图的高度与标题换行，图下新增中英文图例。蓝线表示速度指令回放轨迹，橙点表示标签回放时机器人实际停下的位置。点图可查看原图。
+
+<img src="docs/images/updates/2026-12-29-replay-mobile/replay.png" width="286" alt="320 像素宽屏幕上的回放图例和逐帧复核结论">
+
+用 Chrome 在 320 至 1440 像素的九种宽度下检查中英文显示，在手机模拟视口和桌面打开七个原图入口。80 个站内目标、20 张图片和 5 段视频均通过本地检查。沿用原有实验记录，未重跑仿真。
+
 ### 2026-12-29 · 到达目标区后，机器人主动停了吗？
 
 [导航评测](index.html#project-benchmark)原来的配图展示其他任务，现在主图和表格对应同一条指令。两种策略最终都在目标区内，A 发出 STOP 后通过，B 持续转向直至步数用尽，判定失败。这是单题判例。[四类任务](images/real2sim/benchmark-cases.png)和[轨迹对照](images/real2sim/benchmark-trajectories.png)采用另一条 VLN 指令，[行人跟随](images/real2sim/benchmark-follow.png)展开其中一例。
