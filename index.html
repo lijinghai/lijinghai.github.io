@@ -116,32 +116,43 @@
 <p data-en="When walls appeared to move during turns, I looked up TF at each scan timestamp and checked localization and chassis feedback to distinguish display lag from pose drift.">转弯时，画面里的墙一度跟着车移动。我按激光采集时刻查询 TF，再对照定位与底盘反馈，区分点云显示延迟和实际定位漂移。</p></details>
 </div></article>
 <article class="card project-card" id="project-benchmark">
-<a class="project-thumbnail-wrapper" href="images/real2sim/sim-benchmark-tasks.png">
-  <img class="project-thumbnail" src="images/real2sim/sim-benchmark-tasks.png" alt="物体导航和行人跟随的仿真画面" data-en-alt="Object navigation and person following in simulation" width="576" height="326" loading="lazy" decoding="async">
+<a class="project-thumbnail-wrapper" href="images/real2sim/benchmark-stop.png">
+  <img class="project-thumbnail" src="images/real2sim/benchmark-stop.png" alt="同一条 VLN 指令的两条仿真轨迹。两种策略都进入目标区，只有策略 A 主动停车。" data-en-alt="Two simulated paths for one VLN instruction. Both policies entered the goal region, but only A issued STOP." width="1275" height="778" loading="lazy" decoding="async">
 </a>
 <div class="project-info"><h3 data-en="Embodied navigation benchmark · Task design and scoring">具身导航 Benchmark · 任务设计与自动评测</h3>
-<p class="project-description" data-en="I designed tasks for vision-language navigation (VLN), PointNav, ObjectNav and person following. I built automatic scoring for closed-loop simulation so I can compare models on the same tasks. For tasks that require a stop, I score arrival and the decision to stop separately.">我设计了指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随四类任务，实现闭环仿真自动评分，对比不同模型在同一任务中的表现。对要求停车的任务，我把到达和主动停车分开判定。</p>
+<p class="project-description" data-en="I designed tasks and automated scoring for VLN, PointNav, ObjectNav and person following in closed-loop simulation. For tasks that require a stop, I check arrival and the decision to stop separately.">我设计了指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随四类任务，并实现了闭环仿真自动评分。对要求停车的任务，我分别判断机器人是否到达目标区、是否主动停车。</p>
 <table class="project-results">
-  <caption data-en="One VLN task, two runs. Success requires a STOP action inside the goal region.">单题实测 · 同一条 VLN 指令，进入目标区后还需主动停车。</caption>
+  <caption data-en="One VLN instruction. Both policies reached the goal region, but only A issued STOP.">同一条 VLN 指令下，两种策略都到达目标区，只有 A 发出 STOP。</caption>
   <thead><tr><th scope="col" data-en="Policy">策略</th><th scope="col" data-en="Finish">结束位置</th><th scope="col" data-en="Final action">结束行为</th><th scope="col" data-en="Result">判定</th></tr></thead>
   <tbody>
     <tr><th scope="row">A</th><td data-en="Inside">区内</td><td data-en="Issued STOP">主动停车</td><td data-en="Pass">通过</td></tr>
     <tr><th scope="row">B</th><td data-en="Inside">区内</td><td data-en="Kept turning until the step limit">持续转向至步数上限</td><td data-en="Fail">失败</td></tr>
   </tbody>
 </table>
-<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="Object navigation and following">物体导航与行人跟随</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div>
+<p class="project-description" data-en="The examples and paths below use a different VLN instruction.">下方判例和轨迹图选用另一条 VLN 指令。</p>
+<div class="project-actions">
+  <a class="project-action" href="images/real2sim/benchmark-cases.png"><span data-en="Four task examples">四类任务判例</span> <span aria-hidden="true">↗</span></a>
+  <a class="project-action" href="images/real2sim/benchmark-trajectories.png"><span data-en="Compare paths">同题轨迹对照</span> <span aria-hidden="true">↗</span></a>
+  <a class="project-action" href="images/real2sim/benchmark-follow.png"><span data-en="Person following">行人跟随</span> <span aria-hidden="true">↗</span></a>
+</div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I checked the final poses and action logs. Policy B ended closer to the goal but never issued STOP. The table illustrates how I score a single instruction. The images show two other task types.">我核对了两个回合的最终位置和动作记录。策略 B 离目标更近，却始终没有发出 STOP。表格只说明这道题的判定，配图展示另外两类任务。</p></details>
+<p data-en="I checked the final poses and action logs. Policy B ended closer to the goal but never issued STOP. This example illustrates one scoring rule. It gives no overall success rate.">我核对了最终位置和动作记录。策略 B 离目标更近，但一直没有发出 STOP。这道题只说明评分规则，不能据此推算整体成功率。</p>
+<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="Simulation views">任务仿真画面</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div></details>
 </div></article>
 <article class="card project-card" id="project-nav-data">
-<a class="project-thumbnail-wrapper" href="images/real2sim/correction-replay.png">
-  <img class="project-thumbnail" src="images/real2sim/correction-replay.png" alt="同一漏转样本的相对速度、时长与停车标注，及纠正航点和独立回放轨迹对照" data-en-alt="Relative speed, timing and STOP labels for a missed turn, with planned waypoints and the command replay path" width="1440" height="900" loading="lazy" decoding="async">
+<a class="project-thumbnail-wrapper" href="images/real2sim/replay-comparison.png">
+  <img class="project-thumbnail" src="images/real2sim/replay-comparison.png" alt="同一漏转样本的纠正航点、两次回放轨迹和初段航向变化。蓝色指令回放完成停车，橙色标签回放在起点附近制动，未发 STOP。" data-en-alt="Planned waypoints, replay paths and initial heading changes for one missed turn. The blue command replay stopped at the goal. The orange label replay braked near the start without issuing STOP." width="1440" height="900" loading="lazy" decoding="async">
 </a>
 <div class="project-info"><h3 data-en="Recovery data · Action labels and independent replay">纠错数据构建 · 动作标注与独立回放</h3>
-<p class="project-description" data-en="I made a robot miss a turn in simulation, planned a route back and recorded linear and angular speeds, durations and a stop command. Replaying the commands reproduced the turn and a stable stop. Decoding the trajectory labels directly cut the run short before STOP. I held the sample for review.">我在仿真中让机器人错过路口，规划纠正路线，标注线速度、角速度、持续时间和停车动作。独立回放速度指令时，机器人完成转弯并停稳。直接执行轨迹标签时，它却中途停下，没有发出 STOP。这条样本留待复核，未用于训练。</p>
-<div class="project-actions"><a class="project-action" href="images/real2sim/correction-replay.png"><span data-en="View actions and replay">动作与回放原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-mp3d-recovery"><span data-en="MP3D return experiments">MP3D 回退实验</span> <span aria-hidden="true">↗</span></a></div>
+<p class="project-description" data-en="I simulated a missed turn, planned a recovery path and labeled linear and angular velocities, durations and the stop action. On replay, velocity commands reproduced the turn and a stable stop. With the same sample decoded from trajectory labels, the robot braked near the start without issuing STOP.">我在仿真中构造漏转样本，规划纠正路线并标注线速度、角速度、时长和停车动作。回放同一样本时，机器人按速度指令转弯并停稳，直接执行轨迹标签时却在起点附近制动，未发出 STOP。</p>
+<p class="project-description" data-en="I kept this sample for review and did not use it for training.">这条样本留待复核，未用于训练。</p>
+<div class="project-actions">
+  <a class="project-action" href="images/real2sim/correction-replay.png"><span data-en="Action labels">动作标注原图</span> <span aria-hidden="true">↗</span></a>
+  <a class="project-action" href="images/real2sim/replay-comparison.png"><span data-en="Compare replays">两次回放对照</span> <span aria-hidden="true">↗</span></a>
+  <a class="project-action" href="#project-mp3d-recovery"><span data-en="MP3D returns">MP3D 回退实验</span> <span aria-hidden="true">↗</span></a>
+</div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I checked the path, collisions, stop request and standstill separately. Both command replays followed the recorded path without collision. The plot shows a local segment and normalized command traces. This sample is separate from the three MP3D cases.">我分别检查轨迹、碰撞、停车请求和静止状态。两次指令回放都复现了纠正轨迹，未发生碰撞。图中只展示局部轨迹，速度和时间已归一化。这条样本与 MP3D 三组受控回退来自不同实验。</p></details>
+<p data-en="Both replays started at the same pose and speed. I checked the recorded positions, headings and stop requests. The orange dot marks the final resting position after braking. The curves cover the start of both replays until the label replay ended. The MP3D cases below come from a separate experiment.">两次回放的起点、朝向和速度相同。我逐帧核对位置、航向和停车请求。左图橙点是制动后的实际静止位置，右图对比从回放开始到标签回放结束这段时间的航向变化。下方 MP3D 案例来自另一组实验。</p></details>
 </div></article>
 <article class="card project-card" id="project-mp3d-recovery">
 <a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/mp3d-recovery-a.png">

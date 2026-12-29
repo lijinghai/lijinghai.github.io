@@ -4,6 +4,18 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ## 最近更新
 
+### 2026-12-29 · 到达目标区后，机器人主动停了吗？
+
+[导航评测](index.html#project-benchmark)原来的配图展示其他任务，现在主图和表格对应同一条指令。两种策略最终都在目标区内，A 发出 STOP 后通过，B 持续转向直至步数用尽，判定失败。这是单题判例。[四类任务](images/real2sim/benchmark-cases.png)和[轨迹对照](images/real2sim/benchmark-trajectories.png)采用另一条 VLN 指令，[行人跟随](images/real2sim/benchmark-follow.png)展开其中一例。
+
+![导航评测卡片，主图与评分表对应同一条指令](docs/images/updates/2026-12-29-benchmark-replay/benchmark.png)
+
+[纠错数据](index.html#project-nav-data)保留[动作标注](images/real2sim/correction-replay.png)，新增[同一样本的两次回放](images/real2sim/replay-comparison.png)。左图在同一坐标系内标出规划航点、速度指令回放轨迹和标签回放的静止点。右图用两次回放共有的时间段对照航向变化。标签回放在起点附近制动，没有发出 STOP。样本留待复核，未用于训练。
+
+![纠错数据卡片，对照指令回放和轨迹标签回放](docs/images/updates/2026-12-29-benchmark-replay/replay.png)
+
+本次只调整 `index.html` 的两张卡片和相关配图，保留原有标题、分区和入口。用 Chrome 检查了 320、390、768、1440 像素宽度下的中英文与亮暗主题。手机与桌面均可打开七个原图入口，首页 80 个站内目标、20 张图片和 5 段视频通过检查。图表取自既有仿真记录，未重跑实验。
+
 ### 2026-12-29 · 导航任务判例、纠错数据回放与个人科研
 
 此前四类导航任务和 MP3D 研究结果放在同一张卡片，容易混淆两组实验。[首页](index.html#project-benchmark)现在用一道指令导航题解释评分规则。两种策略都进入了目标区，只有主动停车的一次通过。另一种策略持续转向，直到用尽步数。这一例只说明如何判分。
