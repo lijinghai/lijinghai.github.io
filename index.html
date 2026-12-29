@@ -48,7 +48,7 @@
     }
   </script>
   <script>try { if (localStorage.getItem('homepage-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}</script>
-  <link rel="stylesheet" href="homepage.css?v=20261016-vln-qr">
+  <link rel="stylesheet" href="homepage.css?v=20261229-results">
   <script src="homepage.js?v=20261013-polish" defer></script>
 
 </head>
@@ -74,12 +74,21 @@
 <a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/mp3d-anchor-return.png">
   <img class="project-thumbnail" src="RabbitRobotNav/assets/mp3d-anchor-return.png" alt="MP3D 仿真轨迹第三视角回放，自研 AMR 回到先前经过的门口" data-en-alt="Third-person MP3D replay of my AMR back at a doorway it passed earlier" width="1280" height="720" loading="lazy" decoding="async">
 </a>
-<div class="project-info"><h3 data-en="Rabbit-RobotNav · Long-horizon VLN and error recovery">Rabbit-RobotNav · 长程视觉语言导航与自主纠错</h3>
-<p class="project-description" data-en="I compare what the robot sees with the instruction to detect deviations, then choose a recovery point from earlier views. I check whether the robot returns, recognizes the place and finishes the task. In this MP3D replay, my AMR returned to the doorway and drove on but missed the goal.">我对照沿途画面与指令判断偏航，从历史观测中选择恢复锚点。我分别检查机器人能否回到原位、认出地点、继续任务。图中 AMR 在 MP3D 仿真中回到了门口，继续行驶后却错过了目标。</p>
-<div class="project-tags"><span class="tag">MP3D</span><span class="tag">Long-horizon VLN</span><span class="tag" data-en="Recovery anchors">恢复锚点</span></div>
-<div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-anchor-return.png"><span data-en="Third-person view">第三视角原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#stop-results"><span data-en="Stop tests and failures">停车对照与失败案例</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-info"><h3 data-en="My research · Long-horizon VLN recovery in MP3D">个人科研 · MP3D 长程 VLN 纠错实验</h3>
+<p class="project-description" data-en="In Rabbit-RobotNav, I use earlier views and the instruction to detect a wrong turn and choose where to return. I check whether the robot gets back, recognizes the place and resumes the task. In this replay, my AMR returned to the doorway but missed the goal.">在 Rabbit-RobotNav 中，我对照历史画面和指令判断偏航，选择回退位置，再分别检查机器人能否回到原位、认出地点、接着执行指令。图中 AMR 回到了门口，却错过了最终目标。</p>
+<table class="project-results">
+  <caption data-en="I ran 110 paired episodes across 11 unseen MP3D scenes. I kept the CMA policy fixed and switched only the correction gate. Success held steady. SPL and nDTW both fell slightly.">在 MP3D 的 11 个未见场景中，我对 110 个回合做了配对实验。固定 CMA 策略，只切换纠错门控。成功率持平，SPL 和 nDTW 略降。</caption>
+  <thead><tr><th scope="col" data-en="Metric">指标</th><th scope="col" data-en="Gate off">关闭门控</th><th scope="col" data-en="Gate on">开启门控</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">SR</th><td>24.55%</td><td>24.55%</td></tr>
+    <tr><th scope="row">SPL</th><td>0.2201</td><td>0.2185</td></tr>
+    <tr><th scope="row">nDTW</th><td>0.4730</td><td>0.4709</td></tr>
+  </tbody>
+</table>
+<div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-anchor-return.png"><span data-en="Third-person view">第三视角</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-110-episode-ab.png"><span data-en="Gate comparison">门控对照图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#stop-results"><span data-en="Stop tests">停车对照与失败案例</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="I compare the robot’s position and heading with the recorded pose, match landmarks in a fresh camera view against earlier images, then check whether the robot follows the next part of the instruction. The controlled Gazebo test confirmed only the return to the recorded location.">我先比对当前位置、朝向与锚点记录的位姿，再用返回后拍到的画面核对历史地标，最后检查机器人能否按原指令进入下一阶段。Gazebo 受控实验只验证了机器人能回到指定位置。</p></details>
+<p data-en="I compare the robot’s position and heading with the recorded pose, match landmarks in a fresh camera view against earlier images, then check whether the robot follows the next part of the instruction. The controlled Gazebo test confirmed only the return to the recorded location.">我先比对当前位置、朝向与锚点记录的位姿，再用返回后拍到的画面核对历史地标，最后检查机器人能否按原指令进入下一阶段。Gazebo 受控实验只验证了机器人能回到指定位置。</p>
+<p data-en="In the MP3D study, confidence in instruction progress determined when to trigger a correction. SR measures success rate, SPL weights success by path efficiency, and nDTW measures how closely the robot follows the reference route.">在 MP3D 对照中，门控根据指令进度的置信度决定是否触发纠错。SR 是任务成功率，SPL 按路径效率对成功率加权，nDTW 衡量实际轨迹与参考路线的相似度。</p></details>
 </div></article>
 <article class="card project-card" id="project-real2sim">
 <a class="project-thumbnail-wrapper" href="images/real2sim/sim-scene-collision.png">
@@ -110,33 +119,40 @@
 <a class="project-thumbnail-wrapper" href="images/real2sim/sim-benchmark-tasks.png">
   <img class="project-thumbnail" src="images/real2sim/sim-benchmark-tasks.png" alt="物体导航和行人跟随的仿真画面" data-en-alt="Object navigation and person following in simulation" width="576" height="326" loading="lazy" decoding="async">
 </a>
-<div class="project-info"><h3 data-en="Embodied navigation benchmark">具身导航评测 · Benchmark</h3>
-<p class="project-description" data-en="I designed four tasks covering vision-language navigation (VLN), PointNav, ObjectNav and person following. I use automatic scoring in closed-loop simulation to compare models on the same tasks. When a task requires a stop, I score reaching the goal and choosing to stop separately.">我设计了指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随四类任务。通过闭环仿真自动评分，我能在相同任务下比较不同模型。对要求停车的任务，我把到达目标和主动停车分开评估。</p>
-<table style="width:100%;border-collapse:collapse;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums;margin-bottom:16px">
-  <caption style="text-align:left;margin-bottom:6px" data-en="In a separate MP3D study, I ran the same CMA policy twice on each of 110 episodes across 11 unseen scenes. I switched only the correction gate. Success held steady and both other scores fell slightly.">独立于上述四类任务，我在 MP3D 的 11 个未见场景中对同一组 110 个回合做配对实验。固定 CMA 策略，只切换纠错门控。成功率持平，另两项略降。</caption>
-  <thead style="border-block:1px solid var(--border)"><tr><th scope="col" data-en="Metric">指标</th><th scope="col" data-en="Gate off">关闭门控</th><th scope="col" data-en="Gate on">开启门控</th></tr></thead>
+<div class="project-info"><h3 data-en="Embodied navigation benchmark · Task design and scoring">具身导航 Benchmark · 任务设计与自动评测</h3>
+<p class="project-description" data-en="I designed tasks for vision-language navigation (VLN), PointNav, ObjectNav and person following. I built automatic scoring for closed-loop simulation so I can compare models on the same tasks. For tasks that require a stop, I score arrival and the decision to stop separately.">我设计了指令导航（VLN）、点目标导航（PointNav）、物体导航（ObjectNav）和行人跟随四类任务，实现闭环仿真自动评分，对比不同模型在同一任务中的表现。对要求停车的任务，我把到达和主动停车分开判定。</p>
+<table class="project-results">
+  <caption data-en="One VLN task, two runs. Success requires a STOP action inside the goal region.">单题实测 · 同一条 VLN 指令，进入目标区后还需主动停车。</caption>
+  <thead><tr><th scope="col" data-en="Policy">策略</th><th scope="col" data-en="Finish">结束位置</th><th scope="col" data-en="Final action">结束行为</th><th scope="col" data-en="Result">判定</th></tr></thead>
   <tbody>
-    <tr><th scope="row">SR</th><td>24.55%</td><td>24.55%</td></tr>
-    <tr><th scope="row">SPL</th><td>0.2201</td><td>0.2185</td></tr>
-    <tr><th scope="row">nDTW</th><td>0.4730</td><td>0.4709</td></tr>
+    <tr><th scope="row">A</th><td data-en="Inside">区内</td><td data-en="Issued STOP">主动停车</td><td data-en="Pass">通过</td></tr>
+    <tr><th scope="row">B</th><td data-en="Inside">区内</td><td data-en="Kept turning until the step limit">持续转向至步数上限</td><td data-en="Fail">失败</td></tr>
   </tbody>
 </table>
-<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="View task examples">查看任务画面</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-110-episode-ab.png"><span data-en="MP3D comparison chart">MP3D 对照原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-actions"><a class="project-action" href="images/real2sim/sim-benchmark-tasks.png"><span data-en="Object navigation and following">物体导航与行人跟随</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-nav-data"><span data-en="Recovery data">纠错数据构建</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="A robot can enter the goal region and keep moving. Recording arrival and stopping separately helps distinguish route errors from missed stops.">机器人可能进入目标范围后继续行驶。分开记录到达与停车，有助于区分找路和停车决策的问题。</p>
-<p data-en="In the MP3D study, confidence in instruction progress determined when to trigger a correction. SR measures success rate, SPL weights success by path efficiency, and nDTW measures how closely the robot follows the reference route.">在 MP3D 对照中，门控根据指令进度的置信度决定是否触发纠错。SR 是任务成功率，SPL 按路径效率对成功率加权，nDTW 衡量实际轨迹与参考路线的相似度。</p></details>
+<p data-en="I checked the final poses and action logs. Policy B ended closer to the goal but never issued STOP. The table illustrates how I score a single instruction. The images show two other task types.">我核对了两个回合的最终位置和动作记录。策略 B 离目标更近，却始终没有发出 STOP。表格只说明这道题的判定，配图展示另外两类任务。</p></details>
 </div></article>
 <article class="card project-card" id="project-nav-data">
+<a class="project-thumbnail-wrapper" href="images/real2sim/correction-replay.png">
+  <img class="project-thumbnail" src="images/real2sim/correction-replay.png" alt="同一漏转样本的相对速度、时长与停车标注，及纠正航点和独立回放轨迹对照" data-en-alt="Relative speed, timing and STOP labels for a missed turn, with planned waypoints and the command replay path" width="1440" height="900" loading="lazy" decoding="async">
+</a>
+<div class="project-info"><h3 data-en="Recovery data · Action labels and independent replay">纠错数据构建 · 动作标注与独立回放</h3>
+<p class="project-description" data-en="I made a robot miss a turn in simulation, planned a route back and recorded linear and angular speeds, durations and a stop command. Replaying the commands reproduced the turn and a stable stop. Decoding the trajectory labels directly cut the run short before STOP. I held the sample for review.">我在仿真中让机器人错过路口，规划纠正路线，标注线速度、角速度、持续时间和停车动作。独立回放速度指令时，机器人完成转弯并停稳。直接执行轨迹标签时，它却中途停下，没有发出 STOP。这条样本留待复核，未用于训练。</p>
+<div class="project-actions"><a class="project-action" href="images/real2sim/correction-replay.png"><span data-en="View actions and replay">动作与回放原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="#project-mp3d-recovery"><span data-en="MP3D return experiments">MP3D 回退实验</span> <span aria-hidden="true">↗</span></a></div>
+<details class="project-details"><summary data-en="Technical details">技术细节</summary>
+<p data-en="I checked the path, collisions, stop request and standstill separately. Both command replays followed the recorded path without collision. The plot shows a local segment and normalized command traces. This sample is separate from the three MP3D cases.">我分别检查轨迹、碰撞、停车请求和静止状态。两次指令回放都复现了纠正轨迹，未发生碰撞。图中只展示局部轨迹，速度和时间已归一化。这条样本与 MP3D 三组受控回退来自不同实验。</p></details>
+</div></article>
+<article class="card project-card" id="project-mp3d-recovery">
 <a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/mp3d-recovery-a.png">
   <img class="project-thumbnail" src="RabbitRobotNav/assets/mp3d-recovery-a.png" alt="MP3D 案例 A，漏看餐桌。已知目标的参考执行完成 4/4 阶段，偏航后直接续行完成 1/4，受控回退后完成 3/4。" data-en-alt="MP3D case A, missed table. The run with known goals completed 4 of 4 stages, continuing after deviation completed 1, and a controlled return completed 3." width="1890" height="1227" loading="lazy" decoding="async">
 </a>
-<div class="project-info"><h3 data-en="Recovery data · MP3D trajectories and action labels">纠错数据 · MP3D 轨迹与动作标注</h3>
-<p class="project-description" data-en="I compared three runs of each MP3D task. In case A, the robot missed the dining table. It completed one of four stages when it kept going and three after a controlled return. It still missed the final stop by the bed.">我在 MP3D 中对比同一任务的三条执行轨迹。以 A 组为例，小车漏看餐桌后直接续行，只完成了 4 个阶段中的 1 个。受控回退后完成了 3 个，最后仍没回到床边。</p>
-<p class="project-description" data-en="In a separate simulation, I made the robot miss a turn and planned a route back. I replayed speed, duration and stop labels independently, discarding samples that failed to reproduce the route or stop.">在另一组仿真实验中，我让小车错过转弯，用规划器生成纠正轨迹，再单独回放速度、时长和停车标签，剔除无法复现轨迹或未停稳的样本。</p>
+<div class="project-info"><h3 data-en="MP3D · Continuing after a deviation vs. a controlled return">MP3D · 偏航后直接续行与受控回退</h3>
+<p class="project-description" data-en="I compared three cases in one MP3D scene. In A and B, the robot completed 1 of 4 stages by continuing and 3 of 4 after a controlled return. In C, it completed 3 of 4 either way, but the return added 7.66 m. None of the three returns finished the task.">我在同一 MP3D 场景中对比了三组轨迹。A、B 两组偏航后直接续行只完成 4 个阶段中的 1 个，受控回退后完成了 3 个。C 组两种走法都完成了 3 个阶段，回退却多走了 7.66 米。三次回退都没走完全程。</p>
 <div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/mp3d-recovery-a.png"><span data-en="A · Missed table">A · 漏看餐桌</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-recovery-b.png"><span data-en="B · Left the target area">B · 偏离目标区</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-recovery-c.png"><span data-en="C · Early turn">C · 提前折返</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
 <p data-en="I plotted recorded poses and paired them with camera frames from the same runs. All three tasks share one MP3D scene. The reference run had access to the stage goals. The other two runs diverged at the same point, with a return triggered in one of them.">我根据仿真位姿记录绘制轨迹，配上各次运行的相机画面。三组任务来自同一个 MP3D 场景。绿色轨迹是已知阶段目标时的实际执行记录，另外两条轨迹从同一偏航点分开，其中一条由实验触发回退。</p>
-<p data-en="In A and B, continuing and returning completed 1/4 and 3/4 stages respectively. In C, both completed 3/4. None of the controlled returns finished the task. The links below show a separate experiment with reordered instructions.">A、B 两组直接续行与受控回退分别完成 1/4 和 3/4，C 组两种走法均完成 3/4。三次回退都未完成全程。下方链接展示的是另一组指令顺序扰动实验。</p>
+<p data-en="The instruction-order replay below is a separate experiment.">下方的指令顺序扰动回放来自另一组实验。</p>
 <div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/g1-global-trajectory-h264.mp4"><span data-en="Instruction replay">指令扰动回放</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#demo"><span data-en="Other cases">其他偏航案例</span> <span aria-hidden="true">↗</span></a></div></details>
 </div></article>
 <article class="card project-card" id="project-lightnav0">

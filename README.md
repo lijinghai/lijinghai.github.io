@@ -4,11 +4,25 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ## 最近更新
 
+### 2026-12-29 · 导航任务判例、纠错数据回放与个人科研
+
+此前四类导航任务和 MP3D 研究结果放在同一张卡片，容易混淆两组实验。[首页](index.html#project-benchmark)现在用一道指令导航题解释评分规则。两种策略都进入了目标区，只有主动停车的一次通过。另一种策略持续转向，直到用尽步数。这一例只说明如何判分。
+
+![首页单题对照，比较结束位置与主动停车](docs/images/updates/2026-12-29-navigation-scores/benchmark.png)
+
+[纠错数据](index.html#project-nav-data)用同一条漏转记录对照动作标注、规划航点和独立回放。速度指令回放后能停稳，直接执行轨迹标签时没有发出停车指令，样本留待复核。图中时间与速度已归一化。
+
+![同一条仿真样本的动作标注和独立回放](docs/images/updates/2026-12-29-navigation-scores/replay.png)
+
+[个人科研](index.html#papers)和[研究详情](RabbitRobotNav/index.html#results)单独展示 11 个未见场景中的 110 个配对回合。[对照图](RabbitRobotNav/assets/mp3d-110-episode-ab.png)标明 CMA 策略固定，只切换纠错门控。成功率保持 24.55%，SPL 和 nDTW 略降。另有[三组受控回退](index.html#project-mp3d-recovery)，A、B 由完成 1/4 个阶段变为 3/4，C 保持 3/4 且多走 7.66 米。三次回退均未完成全程。
+
+在 `index.html` 中同步中英文文案，`homepage.css` 调整对照表样式。用 Chrome 检查了 320、390、768 和 1440 像素宽度下的双语、亮暗主题、原图入口与详情展开。首页 20 张图片和 5 段视频加载播放正常，75 个站内目标通过检查。本次核对既有记录，未重跑仿真或实车。
+
 ### 2026-12-29 · MP3D 纠错轨迹与配对评测
 
-[纠错数据卡片](index.html#project-nav-data)从文字说明改为图文对照。每组图都由仿真位姿记录和同次运行的相机画面整理而成，依次展示已知目标的参考执行、偏航后直接续行和受控回退。按完成的阶段数比较，[A 漏看餐桌](RabbitRobotNav/assets/mp3d-recovery-a.png)和 [B 偏离目标区](RabbitRobotNav/assets/mp3d-recovery-b.png)从 1/4 到 3/4，[C 提前折返](RabbitRobotNav/assets/mp3d-recovery-c.png)两次都是 3/4。三组均未验证自主完成全程。动作标签回放来自另一组实验。
+[MP3D 轨迹卡片](index.html#project-mp3d-recovery)从文字说明改为图文对照。每组图都由仿真位姿记录和同次运行的相机画面整理而成，依次展示已知目标的参考执行、偏航后直接续行和受控回退。按完成的阶段数比较，[A 漏看餐桌](RabbitRobotNav/assets/mp3d-recovery-a.png)和 [B 偏离目标区](RabbitRobotNav/assets/mp3d-recovery-b.png)从 1/4 到 3/4，[C 提前折返](RabbitRobotNav/assets/mp3d-recovery-c.png)两次都是 3/4。三组均未验证自主完成全程。动作标签回放来自另一组实验。
 
-[导航评测](index.html#project-benchmark)和[研究页](RabbitRobotNav/index.html#results)新增一组独立的 MP3D 对照结果。在相同的 110 个回合中，开关纠错门控时 CMA 的成功率均为 24.55%。这组数据只对应 MP3D。另在[扫地机卡片](index.html#project-sweeper)补充状态查询阻塞的定位与复测，单独列出服务响应和实车清扫结果。
+这组 MP3D 对照结果现已移至[个人科研](index.html#papers)，并可在[研究页](RabbitRobotNav/index.html#results)查看。在相同的 110 个回合中，开关纠错门控时 CMA 的成功率均为 24.55%。这组数据只对应 MP3D。另在[扫地机卡片](index.html#project-sweeper)补充状态查询阻塞的定位与复测，单独列出服务响应和实车清扫结果。
 
 ![首页评测对照与三组纠错轨迹入口](docs/images/updates/2026-12-29-navigation-comparison/benchmark.png)
 

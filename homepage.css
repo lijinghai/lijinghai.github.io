@@ -456,6 +456,28 @@ h2::after {
   overflow-wrap:anywhere
 }
 
+.project-results {
+  width:100%;
+  margin-bottom:16px;
+  border-collapse:collapse;
+  text-align:center;
+  font-size:.85rem;
+  font-variant-numeric:tabular-nums
+}
+
+.project-results caption {
+  text-align:left;
+  margin-bottom:6px
+}
+
+.project-results thead {
+  border-block:1px solid var(--border)
+}
+
+.project-results th,.project-results td {
+  padding:3px 4px
+}
+
 .project-card--text-only .project-info {
   padding:22px 24px
 }
