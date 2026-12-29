@@ -1,8 +1,22 @@
 # lijinghai.github.io
 
-Jinghai Li 的个人主页，按 Lain 主页的灰白／深灰配色、蓝色强调色、居中圆形头像和项目卡片排版，用真实机器人项目说明从 AMR 工程到 VLN / VLA 研究的连续路径。
+Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim 场景对照与移动机器人实测，展示我如何研究长程视觉语言导航、设计评测并调试真机。
 
 ## 最近更新
+
+### 2026-12-29 · 具身导航研究、Real2Sim 与真机实践
+
+原首页的研究入口不明显，扫地机实测也排在较后的位置。[首页项目区](index.html#projects)现在先展示长程导航纠错、室内场景仿真评测和实车清扫。中英文简介、研究与工程记录、时间线、技术实践以及分享摘要同步更新，原有详情页和锚点保留。
+
+- [受控回退录像](RabbitRobotNav/assets/controlled-return.mp4)取自 Gazebo 实验。录像能看到机器人回到选定位置，能否自主识别该地点并继续原任务仍待验证。
+- [场景与碰撞体](images/real2sim/sim-scene-collision.png)、[RGB-D](images/real2sim/sim-rgb-depth.png)、[Nav2 绕障](images/real2sim/sim-nav2-route.png)和[评测任务](images/real2sim/sim-benchmark-tasks.png)沿用已公开的仿真图。自研 AMR 的[实车与 Habitat 车模对照](RabbitRobot/images/lightnav0/amr-real-to-sim.jpg)单独展示。
+- [实车转弯预览](projects/sweeper/assets/turning-preview.mp4)取自[清扫实录](projects/sweeper/assets/field-turning-20261105.mp4)的第 3 至 19 秒。[逐次记录](projects/sweeper/index.html#validation)中 39 次通过、7 次失败，仅对应当时指定场地的小范围测试。
+
+本地 Chrome 检查覆盖 320、390、768 和 1440 像素宽度、中英文及亮暗主题。展开 14 张项目卡后无横向溢出，17 张图片均加载，6 段视频均能播放，减少动态效果时视频暂停。核对了 66 个站内目标，新增的两段预览均通过完整解码。此次只复核网页与历史素材，未重跑机器人实验。
+
+![首页前三个项目在桌面浏览器中的实际显示](docs/images/updates/2026-12-29-embodied-navigation/desktop.png)
+
+[查看手机宽度下的 Real2Sim 卡片](docs/images/updates/2026-12-29-embodied-navigation/mobile.png)
 
 ### 2026-12-08 - RabbitNav × LightNav-0 仿真项目
 
