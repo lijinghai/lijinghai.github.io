@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RabbitRobot_AMR2 | 自建轮毂伺服 AMR 平台</title>
-  <meta name="description" content="RabbitRobot_AMR2 是 Lijinghai 自建的轮毂伺服 AMR 平台，展示机械 V5.1/V5.2 迭代、ROS 2 Humble、Nav2 MPPI、PCD 地图覆盖规划、Web 控制台和 DS20270C 安全链。">
+  <meta name="description" content="RabbitRobot_AMR2 是 Lijinghai 自建的轮毂伺服 AMR 平台，展示从型材框架到低矮平板底盘的设计迭代、ROS 2 Humble、Nav2 MPPI、PCD 地图覆盖规划、Web 控制台和 DS20270C 安全链。">
   <link rel="icon" type="image/png" href="../images/rabbitrobot/RabbitRobot_logo_icon.png">
   <link rel="stylesheet" href="project-detail.css">
 </head>
@@ -28,13 +28,13 @@
     <div>
       <p class="kicker">Main Platform / Real AMR</p>
       <h1>RabbitRobot_AMR2</h1>
-      <p class="subtitle">自建轮毂伺服 AMR：机械 V5.1 到 V5.2，接入 ROS 2 / Nav2 / Web 控制台</p>
+      <p class="subtitle">自建轮毂伺服 AMR · 从型材框架到平板底盘，接入 ROS 2 / Nav2 / Web 控制台</p>
       <p class="summary">
         这不是只在屏幕里跑的导航 demo，而是一台从底盘 CAD、型材/底板结构、轮毂电机、传感器安装，到 ROS 2 工作空间、PCD 地图、覆盖路径、Web 3D 控制台和底盘安全链都能互相对上的真实 AMR 平台。
       </p>
       <div class="meta-row">
         <span class="meta-pill">Self-built AMR</span>
-        <span class="meta-pill">SolidWorks V5.1 / V5.2</span>
+        <span class="meta-pill">SolidWorks 底盘设计</span>
         <span class="meta-pill">ROS 2 Humble</span>
         <span class="meta-pill">Nav2 Hybrid-A* + MPPI</span>
         <span class="meta-pill">DS20270C CAN</span>
@@ -63,7 +63,7 @@
         <div class="proof-grid">
           <p class="proof-card">
             <b>机械真实迭代</b>
-            <span>V5.1 是型材框架试制版，V5.2 收敛为低矮底板式底盘；两版都保留 SolidWorks 装配证据。</span>
+            <span>我先用型材搭建 AMR 框架，再设计低矮的平板底盘，两种结构都保留了 SolidWorks 装配图。</span>
           </p>
           <p class="proof-card">
             <b>0.486 x 0.450 m</b>
@@ -84,24 +84,24 @@
     <section class="section is-soft">
       <div class="container">
         <p class="kicker">Mechanical Iteration</p>
-        <h2>从机械第一版到第二版</h2>
+        <h2>AMR 从型材框架到平板底盘</h2>
         <p class="section-lead">
-          我把本地两套 SolidWorks 装配体都打开导出了预览：V5.1 更像早期型材验证车，重点是把轮毂电机、3030/3060 框架和安装空间跑通；V5.2 则明显转向低重心、平板化、孔位规则化的 AMR 底盘，更适合后续外壳、电控板和传感器模块继续叠加。
+          我先用 3030/3060 型材搭建 AMR 框架，验证轮毂电机的固定方式和安装空间。随后改用低重心平板底盘，统一安装孔位，为外壳、电控板和传感器预留空间。
         </p>
         <div class="mechanical-grid">
           <figure class="cad-figure">
-            <img src="../images/rabbitrobot/amr2_v51_isometric.png" alt="AMR V5.1 SolidWorks isometric preview" loading="lazy" decoding="async">
-            <figcaption>V5.1 第一版：3030/3060 型材框架，围绕轮毂电机和横梁布置做装配验证。</figcaption>
+            <img src="../images/rabbitrobot/amr2_v51_isometric.png" alt="SolidWorks isometric view of the AMR extrusion frame" loading="lazy" decoding="async">
+            <figcaption>AMR 型材框架 · 验证轮毂电机与横梁的装配位置。</figcaption>
           </figure>
           <figure class="cad-figure">
-            <img src="../images/rabbitrobot/amr2_v52_isometric.png" alt="AMR V5.2 SolidWorks isometric preview" loading="lazy" decoding="async">
-            <figcaption>V5.2 第二版：低矮平板底盘、双轮毂轮、四角脚轮、规则安装孔和圆角外轮廓。</figcaption>
+            <img src="../images/rabbitrobot/amr2_v52_isometric.png" alt="SolidWorks isometric view of the low-profile AMR chassis" loading="lazy" decoding="async">
+            <figcaption>AMR 平板底盘 · 双轮毂轮、四角脚轮、规则安装孔和圆角外轮廓。</figcaption>
           </figure>
         </div>
         <table class="interface-table evidence-table">
           <thead>
             <tr>
-              <th>版本</th>
+              <th>底盘结构</th>
               <th>本地 CAD 证据</th>
               <th>结构重点</th>
               <th>适合对外表达的价值</th>
@@ -109,13 +109,13 @@
           </thead>
           <tbody>
             <tr>
-              <td>V5.1 第一版</td>
+              <td>AMR 型材框架</td>
               <td>1 个 SLDASM、24 个 SLDPRT、1 个 STEP；材料记录含 3030/3060 型材和 70 个角码。</td>
               <td>用 486 mm、450 mm、225 mm、195 mm 等型材段搭出框架，先验证轮毂电机固定和整体空间。</td>
               <td>说明项目不是只买成品底盘，而是从机械装配、采购清单和结构打样开始推进。</td>
             </tr>
             <tr>
-              <td>V5.2 第二版</td>
+              <td>AMR 平板底盘</td>
               <td>1 个 SLDASM、2 个 SLDPRT；SolidWorks 预览已导出等轴测和俯视图。</td>
               <td>从开放框架收敛到一体化底板，轮毂轮与脚轮位置更清楚，孔位更利于安装电控和传感器。</td>
               <td>说明底盘已经进入更接近真车执行平台的形态，可以承接 Nav2、Web 控制台和 VLN waypoint 实验。</td>
@@ -131,8 +131,8 @@
         <h2>图文证据：CAD、实车、RViz 和地图</h2>
         <div class="evidence-grid">
           <figure>
-            <img src="../images/rabbitrobot/amr2_v52_top.png" alt="AMR V5.2 SolidWorks top view" loading="lazy" decoding="async">
-            <figcaption>V5.2 俯视图：轮毂轮居中布置，四角脚轮和安装孔位为后续传感器、电控板、外壳留出接口。</figcaption>
+            <img src="../images/rabbitrobot/amr2_v52_top.png" alt="SolidWorks top view of the low-profile AMR chassis" loading="lazy" decoding="async">
+            <figcaption>AMR 平板底盘俯视图 · 轮毂轮居中布置，四角脚轮和安装孔位为后续传感器、电控板、外壳留出接口。</figcaption>
           </figure>
           <figure>
             <img src="../images/rabbitrobot/amr2_field_test_18s.jpg" alt="AMR2 real robot field test in the lab" loading="lazy" decoding="async">
@@ -252,7 +252,7 @@
             <tr>
               <td>SolidWorks 预览导出</td>
               <td>PASS</td>
-              <td>V5.1 / V5.2 装配体均能通过 SolidWorks COM 打开，并导出非空等轴测和俯视图。</td>
+              <td>两套 AMR 底盘装配体均能通过 SolidWorks COM 打开，并导出非空等轴测和俯视图。</td>
             </tr>
             <tr>
               <td>真实 CAD mesh 接入</td>

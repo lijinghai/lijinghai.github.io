@@ -4,6 +4,14 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ## 最近更新
 
+### 2026-12-29 · 统一 AMR 名称
+
+[首页项目卡](index.html#project-lightnav0)、时间线和[仿真详情](RabbitRobot/projects/rabbitnav-lightnav0.html)统一使用 AMR。[实车与车模对照图](RabbitRobot/images/lightnav0/amr-real-to-sim.jpg)和[演示视频](RabbitRobot/videos/rabbitnav-lightnav0-habitat.mp4)的片头、字幕同步更新。[底盘设计](projects/rabbitrobot-amr2.html)按型材框架和平板底盘区分两种结构。
+
+Chrome 实测中英文、亮暗主题和四种屏宽，65 个站内目标可访问。视频完整解码通过，原音轨和 3444 帧时间戳保持不变，在第 8 秒和第 43 秒均可跳转播放。
+
+![首页自研 AMR 项目卡](docs/images/updates/2026-12-29-amr-name/desktop.png)
+
 ### 2026-12-29 · MP3D 第三视角与恢复锚点
 
 [首页研究卡](index.html#papers)将 Gazebo 回退录像换成了 [MP3D 第三视角原图](RabbitRobotNav/assets/mp3d-anchor-return.png)。图片按记录的仿真轨迹在原场景中回放生成。自研 AMR 受阻后回到门口，随后继续行驶，但没有到达最终目标。中英文简介、技术细节与原图入口对应同一次实验。原 Gazebo 录像仍可通过旧链接访问。
@@ -30,13 +38,9 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 [首页项目区](index.html#project-lightnav0)新增卡片，预览取自机器人驶向红色台球桌的 6 秒 GIF。系统选择减少动画时显示静态封面。首页时间线新增对应的中英文条目。
 
-[项目详情](RabbitRobot/projects/rabbitnav-lightnav0.html)沿用 R1 Pro 详情的公共样式，加入 AMR V5.1 实车与 Habitat 车模对照、完整演示视频，以及航点预测、可通行区域约束和停车条件的说明。累计行驶 31.62 米及距预设停点约 22 厘米，均来自同一轮 Habitat 仿真。真机闭环与自主偏航恢复仍待验证。
+[项目详情](RabbitRobot/projects/rabbitnav-lightnav0.html)沿用 R1 Pro 详情的公共样式，加入 AMR 实车与 Habitat 车模对照、完整演示视频，以及航点预测、可通行区域约束和停车条件的说明。累计行驶 31.62 米及距预设停点约 22 厘米，均来自同一轮 Habitat 仿真。真机闭环与自主偏航恢复仍待验证。
 
 Chrome 在 1440×900、768×1024、390×844 和 320×844 下检查了首页和详情，核对 GIF 与静态封面、语言主题切换、卡片和时间线入口、视频播放与跳转。页面无横向溢出和控制台错误。完整视频为 1080p H.264／AAC，约 2 分 24 秒，保留原解说与字幕，完整解码通过。
-
-![Chrome 实测的首页 RabbitNav 与 LightNav-0 项目卡片](docs/images/updates/2026-12-08-rabbitnav-lightnav0/homepage-card.png)
-
-[详情页视频播放截图](docs/images/updates/2026-12-08-rabbitnav-lightnav0/detail-playback.png)
 
 ### 2026-12-01 - 暂时隐藏首页 Rabbit-RobotNav 研究卡片
 

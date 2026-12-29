@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RabbitNav × LightNav-0 | Real2Sim 视觉语言导航</title>
-  <meta name="description" content="Jinghai Li 的 RabbitNav Real2Sim 演示。从自建 AMR V5.1 到 Habitat 车模，记录 LightNav-0 引导的 31.62 米室内导航仿真。">
+  <meta name="description" content="Jinghai Li 的 RabbitNav Real2Sim 演示。从自建 AMR 到 Habitat 车模，记录 LightNav-0 引导的 31.62 米室内导航仿真。">
   <meta name="author" content="Jinghai Li">
   <link rel="canonical" href="https://lijinghai.github.io/RabbitRobot/projects/rabbitnav-lightnav0.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="RabbitNav × LightNav-0 · Real2Sim 视觉语言导航">
-  <meta property="og:description" content="把自建 AMR V5.1 带入 Habitat，记录从车载视觉、航点预测到红色台球桌旁停车的一轮仿真。">
+  <meta property="og:description" content="把自建 AMR 带入 Habitat，记录从车载视觉、航点预测到红色台球桌旁停车的一轮仿真。">
   <meta property="og:url" content="https://lijinghai.github.io/RabbitRobot/projects/rabbitnav-lightnav0.html">
   <meta property="og:image" content="https://lijinghai.github.io/RabbitRobot/images/lightnav0/habitat-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -42,7 +42,7 @@
     <div>
       <h1>RabbitNav × LightNav-0</h1>
       <p class="subtitle">从自建 AMR 到 Habitat 的视觉语言导航演示</p>
-      <p class="summary">我以自建 AMR V5.1 为原型，在 Habitat 中搭建对应车模，并将 LightNav-0 的航点输出接入一轮室内运动学仿真。机器人从 Matterport3D 场景的一楼房间出发，穿过走廊和门洞，最后在红色台球桌旁停下。此次工作的重点是核对车体建模、视觉观测、航点预测与仿真执行之间的衔接。</p>
+      <p class="summary">我以自建 AMR 为原型，在 Habitat 中搭建对应车模，并将 LightNav-0 的航点输出接入一轮室内运动学仿真。机器人从 Matterport3D 场景的一楼房间出发，穿过走廊和门洞，最后在红色台球桌旁停下。此次工作的重点是核对车体建模、视觉观测、航点预测与仿真执行之间的衔接。</p>
       <div class="meta-row">
         <span class="meta-pill">Updated · 2026.12.08</span>
         <span class="meta-pill">Habitat · Matterport3D</span>
@@ -55,7 +55,7 @@
       </div>
     </div>
     <figure class="hero-media" id="demo">
-      <video controls playsinline preload="metadata" poster="../images/lightnav0/habitat-poster.jpg" width="1920" height="1080" aria-label="AMR V5.1 实车与 Habitat 车模对照，以及 LightNav-0 引导的仿真导航完整视频">
+      <video controls playsinline preload="metadata" poster="../images/lightnav0/habitat-poster.jpg" width="1920" height="1080" aria-label="AMR 实车与 Habitat 车模对照，以及 LightNav-0 引导的仿真导航完整视频">
         <source src="../videos/rabbitnav-lightnav0-habitat.mp4" type="video/mp4">
         <a href="../videos/rabbitnav-lightnav0-habitat.mp4">打开完整演示视频</a>
       </video>
@@ -70,7 +70,7 @@
         <p class="section-lead">把同一轮导航中的模型预测和控制器执行放到一个画面里，便于追踪机器人如何穿过走廊、门洞和房间。</p>
         <div class="feature-grid">
           <article class="feature-card">
-            <h3>自建 AMR V5.1 车模</h3>
+            <h3>自建 AMR 车模</h3>
             <p>依据实车外观与部件布局，在 Habitat 车模中对应呈现底盘、驱动轮、相机立柱和前后雷达。图像对照用于说明模型来源，传感器精度和动力学仍需另行核验。</p>
           </article>
           <article class="feature-card">
@@ -94,8 +94,8 @@
         <h2>实车对照与本轮仿真结果</h2>
         <p class="section-lead">同一层内经过走廊、厨房和起居区，最后进入台球室。控制器以预设停点的到达范围作为停车条件。</p>
         <figure class="wide-media">
-          <a href="../images/lightnav0/amr-real-to-sim.jpg" aria-label="查看 AMR V5.1 实车与 Habitat 车模对照图">
-            <img src="../images/lightnav0/amr-real-to-sim.jpg" alt="AMR V5.1 实车照片与 Habitat 车模的并列对照，展示车体和传感器的布局" width="1600" height="900" loading="lazy" decoding="async">
+          <a href="../images/lightnav0/amr-real-to-sim.jpg" aria-label="查看 AMR 实车与 Habitat 车模对照图">
+            <img src="../images/lightnav0/amr-real-to-sim.jpg" alt="AMR 实车照片与 Habitat 车模的并列对照，展示车体和传感器的布局" width="1600" height="900" loading="lazy" decoding="async">
           </a>
           <figcaption>视频片头的实车与车模对照，用于查看底盘、驱动轮、相机立柱及雷达布局。</figcaption>
         </figure>
@@ -135,7 +135,7 @@
             <tr><td>长程 VLN 与真机</td><td>待验证</td><td>跨场景性能、仅凭语言执行全程任务、真机闭环与自主偏航恢复仍需实验。</td></tr>
           </tbody>
         </table>
-        <p class="source-note">本页依据 AMR V5.1 实车照片、车模对照与所附视频编写。LightNav-0 是本次接入的已有模型，我的工作集中在车体复刻、模型航点与仿真控制的衔接及演示记录。</p>
+        <p class="source-note">本页依据 AMR 实车照片、车模对照与所附视频编写。LightNav-0 是本次接入的已有模型，我的工作集中在车体复刻、模型航点与仿真控制的衔接及演示记录。</p>
         <div class="source-actions">
           <a class="button primary" href="../../index.html#project-lightnav0">返回主页</a>
         </div>

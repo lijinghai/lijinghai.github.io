@@ -12,12 +12,12 @@
   <meta property="og:description" content="李京海，控制工程硕士研究生、RabbitRobot 创造者。研究长程视觉语言导航（VLN）中的偏航诊断与恢复，分享从三维扫描到仿真评测、自研 AMR 建图与实车导航的实验记录。">
   <meta property="og:url" content="https://lijinghai.github.io/">
   <meta property="og:image" content="https://lijinghai.github.io/RabbitRobot/images/lightnav0/amr-real-to-sim.jpg">
-  <meta property="og:image:alt" content="自研 AMR V5.1 实车与 Habitat 仿真车模对照">
+  <meta property="og:image:alt" content="自研 AMR 实车与 Habitat 仿真车模对照">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jinghai Li | Embodied Navigation · Real2Sim · Mobile Robotics">
   <meta name="twitter:description" content="I study how robots detect and recover from route errors in long-horizon vision-language navigation. Explore my indoor scans, simulation benchmarks and field tests on mobile robots.">
   <meta name="twitter:image" content="https://lijinghai.github.io/RabbitRobot/images/lightnav0/amr-real-to-sim.jpg">
-  <meta name="twitter:image:alt" content="My AMR V5.1 alongside its Habitat simulation model">
+  <meta name="twitter:image:alt" content="My AMR alongside its Habitat simulation model">
   <link rel="icon" type="image/png" href="RabbitRobot/images/rabbitrobot/RabbitRobot_logo_icon.png">
   <script type="application/ld+json">
     {
@@ -110,12 +110,12 @@
     <img class="project-thumbnail" src="RabbitRobot/images/lightnav0/habitat-preview.gif" alt="RabbitNav 车模在 Habitat 中驶向红色台球桌的仿真片段" data-en-alt="Habitat simulation of the RabbitNav robot approaching a red pool table" width="384" height="216" loading="lazy" decoding="async">
   </picture>
 </a>
-<div class="project-info"><h3 data-en="AMR V5.1 · From a physical robot to simulated waypoints">自研 AMR V5.1 · 实车复现与仿真航点执行</h3>
+<div class="project-info"><h3 data-en="AMR · From a physical robot to simulated waypoints">自研 AMR · 实车复现与仿真航点执行</h3>
 <p class="project-description" data-en="I recreated the chassis, camera and front and rear LiDAR of my AMR in Habitat and connected LightNav-0 waypoints to the simulator. With local prompts and a preset stop, the model traveled 31.62 m in one run and stopped by the red pool table.">我在 Habitat 中按实车布局复现底盘、相机和前后雷达，将 LightNav-0 预测的航点交给仿真控制器。在一次有局部提示和预设停点的演示中，车模行驶 31.62 米，停在红色台球桌旁。</p>
 <div class="project-tags"><span class="tag">Habitat · Matterport3D</span><span class="tag">LightNav-0</span><span class="tag">Real2Sim</span></div>
 <div class="project-actions"><a class="project-action" href="RabbitRobot/projects/rabbitnav-lightnav0.html"><span data-en="Simulation">仿真详情</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><span data-en="Robot vs. model">实车与车模</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="The controller adjusted waypoints to stay in traversable space. This Habitat run tested waypoint execution only. It did not test error recovery or physical driving.">仿真控制器在可通行区域内调整航点。这段 Habitat 回放展示的是航点执行，未测试自主纠错或实车行驶。</p><p data-en="In a separate Gazebo check, I verified sensor placement and compared simulated and physical controller outputs for identical commands. The image below pairs the real AMR with its Habitat model.">我另外在 Gazebo 中核对传感器安装位置，对比实车与仿真控制器在相同指令下的输出。下图展示的是实车与 Habitat 车模。</p><a href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><img src="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg" alt="自研 AMR V5.1 实车与 Habitat 车模对照" data-en-alt="AMR V5.1 and its Habitat counterpart" width="1600" height="900" loading="lazy" decoding="async"></a></details>
+<p data-en="The controller adjusted waypoints to stay in traversable space. This Habitat run tested waypoint execution only. It did not test error recovery or physical driving.">仿真控制器在可通行区域内调整航点。这段 Habitat 回放展示的是航点执行，未测试自主纠错或实车行驶。</p><p data-en="In a separate Gazebo check, I verified sensor placement and compared simulated and physical controller outputs for identical commands. The image below pairs the real AMR with its Habitat model.">我另外在 Gazebo 中核对传感器安装位置，对比实车与仿真控制器在相同指令下的输出。下图展示的是实车与 Habitat 车模。</p><a href="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg"><img src="RabbitRobot/images/lightnav0/amr-real-to-sim.jpg" alt="自研 AMR 实车与 Habitat 车模对照" data-en-alt="AMR and its Habitat counterpart" width="1600" height="900" loading="lazy" decoding="async"></a></details>
 </div></article>
 <article class="card project-card" id="project-nav-data">
 <a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/g1-global-trajectory-h264.mp4">
@@ -255,7 +255,7 @@
 <p class="focus-card"><b data-en="Can the robot follow the plan?">规划的路径能走通吗？</b><span><span data-en="I check the path against the grid, replay it with a simulated follower and log real coverage and stopping trials separately.">我先在栅格地图中检查路径边界，再用模拟跟随器回放，最后单独记录实车遍历和停车结果。</span><br><a href="RabbitRobot/projects/rabbitrobot-coverage.html"><span data-en="Coverage planning">覆盖规划记录</span> ↗</a></span></p>
 </div></div></article></div></div></section>
 <section id="timeline" class="section-padding"><div class="container"><h2 data-en="Timeline">时间线</h2><div class="timeline-container"><article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12">2026.12</time></div><h3><a href="#project-real2sim"><span data-en="Indoor scans and navigation benchmarks">室内扫描与导航评测</span></a></h3><p data-en="Brought scanned rooms into Isaac Sim and scored goal arrival and stopping separately.">将扫描重建的室内场景接入 Isaac Sim，分别评估目标到达与主动停车。</p></article>
-<article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12-08">2026.12.08</time></div><h3><a href="RabbitRobot/projects/rabbitnav-lightnav0.html"><span data-en="AMR V5.1 × LightNav-0">AMR V5.1 × LightNav-0</span></a></h3><p data-en="Recorded one Habitat run with local cues and a preset stop.">在 Habitat 中回放带局部提示和预设停点的单次导航。</p></article>
+<article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12-08">2026.12.08</time></div><h3><a href="RabbitRobot/projects/rabbitnav-lightnav0.html"><span data-en="AMR × LightNav-0">AMR × LightNav-0</span></a></h3><p data-en="Recorded one Habitat run with local cues and a preset stop.">在 Habitat 中回放带局部提示和预设停点的单次导航。</p></article>
 <article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-12-01">2026.12.01</time></div><h3><a href="RabbitRobotNav/"><span data-en="Rabbit-RobotNav · Navigation recovery">Rabbit-RobotNav · 偏航诊断与恢复</span></a></h3><p data-en="Documented recovery anchors, observation history and false alarms.">整理历史观测、恢复锚点与误触发案例。</p></article>
 <article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-11">2026.11</time></div><h3><a href="projects/sweeper/#validation"><span data-en="Sweeper field trials">扫地机实车验证</span></a></h3><p data-en="Logged coverage, stopping and failures in a designated test area.">逐次记录指定区域内的路径遍历、停车和失败原因。</p></article>
 <article class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-date"><time datetime="2026-10">2026.10</time></div><h3><a href="RabbitRobot/projects/rabbitrobot-r1-pro-vln.html"><span data-en="R1 Pro onboard inference">R1 Pro 本体推理</span></a></h3><p data-en="Checked predicted paths and session resets using recorded images.">用保存的相机帧检查预测轨迹和会话重置。</p></article>
