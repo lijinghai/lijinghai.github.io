@@ -69,17 +69,15 @@
 <p class="section-lead" data-en="How can a robot recognize a wrong turn, find its way back and know when to stop?">机器人走错路时，怎样发现偏差、找回路线，并确认自己停对了地方？</p>
 <div class="projects-grid">
 <article class="card project-card" id="papers">
-<a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/controlled-return.mp4">
-  <video class="project-thumbnail" data-home-loop muted loop playsinline preload="none" poster="RabbitRobotNav/assets/controlled-return.jpg" width="896" height="504" aria-label="Gazebo 受控实验中机器人返回历史位置" data-en-aria-label="Robot returning to an earlier position in a controlled Gazebo test">
-    <source src="RabbitRobotNav/assets/controlled-return.mp4" type="video/mp4">
-  </video>
+<a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/mp3d-anchor-return.png">
+  <img class="project-thumbnail" src="RabbitRobotNav/assets/mp3d-anchor-return.png" alt="MP3D 仿真轨迹第三视角回放，自研 AMR 回到先前经过的门口" data-en-alt="Third-person MP3D replay of my AMR back at a doorway it passed earlier" width="1280" height="720" loading="lazy" decoding="async">
 </a>
-<div class="project-info"><h3 data-en="Rabbit-RobotNav · Detecting and recovering from wrong turns">Rabbit-RobotNav · 长程视觉语言导航与自主纠错</h3>
-<p class="project-description" data-en="I compare past observations with the instruction to detect a wrong turn and choose a candidate return point. The clip shows a controlled return in Gazebo. I’m still testing whether the robot can recognize the location and resume the task on its own.">我对照沿途画面和语言指令判断机器人是否偏航，再从历史观测中选出恢复锚点。录像中，小车在 Gazebo 受控实验里回到了选定位置。能否自主认出该地点并继续原任务，仍在验证。</p>
-<div class="project-tags"><span class="tag">Long-horizon VLN</span><span class="tag" data-en="Visual memory">历史观测</span><span class="tag" data-en="Recovery anchors">恢复锚点</span></div>
-<div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/controlled-return.mp4"><span data-en="Return replay">回退实录</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#results"><span data-en="Results and failures">实验与失败案例</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-info"><h3 data-en="Rabbit-RobotNav · Long-horizon VLN and error recovery">Rabbit-RobotNav · 长程视觉语言导航与自主纠错</h3>
+<p class="project-description" data-en="In Matterport3D (MP3D), I study how robots can use past views and language instructions to detect a deviation and decide where to return. This third-person replay shows my AMR back at a familiar doorway after its path was blocked.">我在 Matterport3D（MP3D）中研究机器人如何结合沿途画面和语言指令判断偏航、选择回退位置。图中是自研 AMR 的第三视角回放。小车前进受阻后，回到了先前经过的门口。</p>
+<div class="project-tags"><span class="tag">MP3D</span><span class="tag">Long-horizon VLN</span><span class="tag" data-en="Recovery anchors">恢复锚点</span></div>
+<div class="project-actions"><a class="project-action" href="RabbitRobotNav/"><span data-en="Research">研究主页</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/mp3d-anchor-return.png"><span data-en="Third-person view">第三视角原图</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/#results"><span data-en="Results and failures">实验与失败案例</span> <span aria-hidden="true">↗</span></a></div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
-<p data-en="In a separate Gazebo test, the robot returned after premature stops but also raised false alarms on valid stops. I compared the two sets of runs to examine what triggered a return.">在另一组对照实验中，机器人能识别提前停车并回退，却也对正常停车发出了误报。我用这两类回放检查触发回退的条件。</p></details>
+<p data-en="I replayed the recorded trajectory in the original MP3D scene to check two outcomes separately. Did the robot return to the recovery anchor? Did it then complete the instruction? In this run it resumed moving from the doorway but did not reach the final goal.">我在原场景中回放仿真轨迹，分别检查小车能否回到恢复锚点，以及能否继续完成原指令。这次小车回到门口后继续行驶，最终未到达目标。</p></details>
 </div></article>
 <article class="card project-card" id="project-real2sim">
 <a class="project-thumbnail-wrapper" href="images/real2sim/sim-scene-collision.png">
