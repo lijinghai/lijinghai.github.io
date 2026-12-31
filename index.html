@@ -48,7 +48,7 @@
     }
   </script>
   <script>try { if (localStorage.getItem('homepage-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}</script>
-  <link rel="stylesheet" href="homepage.css?v=20261229-replay">
+  <link rel="stylesheet" href="homepage.css?v=20261231-vln-memory">
   <script src="homepage.js?v=20261013-polish" defer></script>
 
 </head>
@@ -89,6 +89,17 @@
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
 <p data-en="I compare the robot’s position and heading with the recorded pose, match landmarks in a fresh camera view against earlier images, then check whether the robot follows the next part of the instruction. The controlled Gazebo test confirmed only the return to the recorded location.">我先比对当前位置、朝向与锚点记录的位姿，再用返回后拍到的画面核对历史地标，最后检查机器人能否按原指令进入下一阶段。Gazebo 受控实验只验证了机器人能回到指定位置。</p>
 <p data-en="In the MP3D study, confidence in instruction progress determined when to trigger a correction. SR measures success rate, SPL weights success by path efficiency, and nDTW measures how closely the robot follows the reference route.">在 MP3D 对照中，门控根据指令进度的置信度决定是否触发纠错。SR 是任务成功率，SPL 按路径效率对成功率加权，nDTW 衡量实际轨迹与参考路线的相似度。</p></details>
+</div></article>
+<article class="card project-card" id="project-vln-memory">
+<a class="project-thumbnail-wrapper" href="RabbitRobotNav/assets/vln-history-map.png">
+  <img class="project-thumbnail" src="RabbitRobotNav/assets/vln-history-map.png" alt="MP3D 历史语义地图与 AMR 第三视角回放，红色的走廊节点表示后续观测降低了该判断的可信度" data-en-alt="MP3D semantic map alongside a third-person AMR replay. The red hallway node marks a label that lost confidence after later observations." width="2549" height="1379" loading="lazy" decoding="async">
+</a>
+<div class="project-info"><h3 data-en="VLN · A semantic map with a history of observations">自建 VLN 历史语义地图 · 边走边建，记住来路</h3>
+<p class="project-description" data-en="I build the map as the robot moves, using RGB-D frames and poses to record what it saw, when and where. In this MP3D replay, later views suggested a living room. The system lowered confidence in the hallway label (red) and kept the earlier frames for review.">我用沿途的 RGB-D 图像和机器人位姿逐帧建图，记录机器人何时、在哪里看到了什么。在这段 MP3D 回放中，后续画面更像客厅，系统便降低了「走廊」标签的可信度。图中标红的旧判断和当时的画面都能回查。</p>
+<div class="project-tags"><span class="tag">MP3D</span><span class="tag">RGB-D</span><span class="tag" data-en="Scene memory">场景记忆</span></div>
+<div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/vln-history-map.gif"><span data-en="Mapping replay">建图回放</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/vln-history-map.png"><span data-en="Full-size map">查看原图</span> <span aria-hidden="true">↗</span></a></div>
+<details class="project-details"><summary data-en="Technical details">技术细节</summary>
+<p data-en="I replayed a simulated MP3D route offline, using only observations available up to each step. When the same sofa came into view from another angle, I linked the new frame to its existing record and updated the reference view.">我离线回放 MP3D 仿真轨迹，每一步只用当前和此前的观测。机器人从另一角度再次看到同一张沙发时，我把新画面关联到已有记录，更新参考帧。</p></details>
 </div></article>
 <article class="card project-card" id="project-real2sim">
 <a class="project-thumbnail-wrapper" href="images/real2sim/sim-scene-collision.png">

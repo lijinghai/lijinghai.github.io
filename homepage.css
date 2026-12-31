@@ -913,6 +913,7 @@ footer {
     max-height:310px;
     padding:8px
   }
+  #project-vln-memory h3,
   #project-nav-data h3 {
     word-break:keep-all;
     text-wrap:balance
