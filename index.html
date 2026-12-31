@@ -97,7 +97,11 @@
 <div class="project-info"><h3 data-en="VLN · A semantic map with a history of observations">自建 VLN 历史语义地图 · 边走边建，记住来路</h3>
 <p class="project-description" data-en="I build the map as the robot moves, using RGB-D frames and poses to record what it saw, when and where. In this MP3D replay, later views suggested a living room. The system lowered confidence in the hallway label (red) and kept the earlier frames for review.">我用沿途的 RGB-D 图像和机器人位姿逐帧建图，记录机器人何时、在哪里看到了什么。在这段 MP3D 回放中，后续画面更像客厅，系统便降低了「走廊」标签的可信度。图中标红的旧判断和当时的画面都能回查。</p>
 <div class="project-tags"><span class="tag">MP3D</span><span class="tag">RGB-D</span><span class="tag" data-en="Scene memory">场景记忆</span></div>
-<div class="project-actions"><a class="project-action" href="RabbitRobotNav/assets/vln-history-map.gif"><span data-en="Mapping replay">建图回放</span> <span aria-hidden="true">↗</span></a><a class="project-action" href="RabbitRobotNav/assets/vln-history-map.png"><span data-en="Full-size map">查看原图</span> <span aria-hidden="true">↗</span></a></div>
+<div class="project-actions">
+  <a class="project-action" href="https://www.bilibili.com/video/BV1Rr2xzAEV9/" target="_blank" rel="noopener noreferrer"><span data-en="Full video on Bilibili">B 站完整视频</span> <span aria-hidden="true">↗</span></a>
+  <a class="project-action" href="RabbitRobotNav/assets/vln-history-map.gif"><span data-en="Mapping replay">建图回放</span> <span aria-hidden="true">↗</span></a>
+  <a class="project-action" href="RabbitRobotNav/assets/vln-history-map.png"><span data-en="Full-size map">查看原图</span> <span aria-hidden="true">↗</span></a>
+</div>
 <details class="project-details"><summary data-en="Technical details">技术细节</summary>
 <p data-en="I replayed a simulated MP3D route offline, using only observations available up to each step. When the same sofa came into view from another angle, I linked the new frame to its existing record and updated the reference view.">我离线回放 MP3D 仿真轨迹，每一步只用当前和此前的观测。机器人从另一角度再次看到同一张沙发时，我把新画面关联到已有记录，更新参考帧。</p></details>
 </div></article>

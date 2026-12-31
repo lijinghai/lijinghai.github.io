@@ -6,11 +6,11 @@ Jinghai Li 的个人主页。通过 Rabbit-RobotNav 的研究录像、Real2Sim �
 
 ### 2026-12-31 · 自建 VLN 历史语义地图
 
-在 [MP3D 纠错实验与 Real2Sim 之间](index.html#project-vln-memory)加入建图实例，解释机器人怎样保留沿途的观测和判断。[建图回放](RabbitRobotNav/assets/vln-history-map.gif)展示点云逐帧累积的过程。[原图](RabbitRobotNav/assets/vln-history-map.png)中，后续画面更像客厅，先前的「走廊」标签被标红，仍可回查当时的记录。
+在 [MP3D 纠错实验与 Real2Sim 之间](index.html#project-vln-memory)加入建图实例。[B 站完整视频](https://www.bilibili.com/video/BV1Rr2xzAEV9/)讲解机器人怎样从零建图、记住沿途的观测。[建图回放](RabbitRobotNav/assets/vln-history-map.gif)展示点云逐帧累积的过程。[原图](RabbitRobotNav/assets/vln-history-map.png)中，后续画面更像客厅，先前的「走廊」标签被标红，仍可回查当时的记录。
 
-![首页历史语义地图卡片，左侧为 MP3D 地图和 AMR 回放，右侧为建图说明和原图入口](docs/images/updates/2026-12-31-vln-memory/card.png)
+![首页历史语义地图卡片，左侧为 MP3D 地图和 AMR 回放，右侧可打开 B 站完整视频、建图回放和原图](docs/images/updates/2026-12-31-vln-memory/card.png)
 
-`index.html` 沿用双语项目卡片，`homepage.css` 复用窄屏标题换行规则。在 Chrome 的 7 种视口宽度（320 至 1440 像素）下核对了中英文、明暗主题和详情展开，并在桌面与手机模拟视口打开原图和动图，核对文件一致。本次展示已有 MP3D 离线回放，未重新运行导航实验。
+`index.html` 将完整视频放在双语项目卡片的首个按钮，点击后在新标签页打开。在 Chrome 的 7 种视口宽度（320 至 1440 像素）下核对了中英文、明暗主题和详情展开，核对了视频跳转地址，并在桌面与手机模拟视口打开原图和动图，确认文件一致。本次展示已有 MP3D 离线回放，未重新运行导航实验。
 
 ### 2026-12-29 · 策略 B 离目标更近，为什么仍然失败？
 
